@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#1e2024"/>
+  <text x="640" y="95" font-size="44" fill="#f2f2f2" text-anchor="middle" font-family="Arial" font-weight="bold">Choose your button prompts</text>
+  <text x="640" y="138" font-size="22" fill="#bebebe" text-anchor="middle" font-family="Arial">Only the look changes. The controls stay the same. You can change this later in Settings.</text>
+  <rect x="140" y="180" width="480" height="380" rx="24" fill="#2c2f35" stroke="#e6b422" stroke-width="6"/>
+  <rect x="660" y="180" width="480" height="380" rx="24" fill="#2c2f35" stroke="#50545c" stroke-width="2"/>
+  <!-- left card: Kenney glyphs (assets/kenney/nintendo-switch/Vector); right card: the game's own glyph art -->
+  <rect y="650" width="1280" height="70" fill="#16181b"/>
+  <!-- footer: [D-pad left/right] Choose   [A] Confirm  (Kenney glyphs; B does nothing on this screen) -->
+</svg>

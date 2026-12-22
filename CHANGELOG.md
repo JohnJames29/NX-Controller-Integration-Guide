@@ -1,0 +1,120 @@
+# Changelog
+## 0.2.1-draft (2026-12-23): audit fixes
+Fixes from a line-by-line audit of 0.2.0-draft (2026-12-22), packaged as 0.2.1-draft by the maintainer's decision so
+the fixed build is not confused with the frozen 0.2.0-draft zips, which stay in `dist/` for rollback. Still **not
+hardware-validated**: evidence below is S (source) and A (PC builds and tests).
+
+* **Packages:** three zips, `NX-Controller-Guide-v0.2.1-draft-{Private,Public-Candidate,Photo-Masters}.zip`, plus `dist/SHA256SUMS-0.2.1-draft.txt`. The new **Photo-Masters** release asset holds the eight full-resolution public-domain files (40.9 MB) the Public Candidate no longer carries (maintainer decision: option C of `docs/asset-distribution.md`). The Private package keeps them. The private `nxci-test.nro` is rebuilt with the fixes below.
+* **`AI-PROMPT.md` is CC0** (maintainer decision), an exception noted in `LICENSE-DOCS.md` and `CREDITS.md`.
+* **Latching** stays out of the core (maintainer decision); revisit only if gameplay testing shows dropped taps or flicks.
+
+* **Backend fixes** (`switch/controller_manager.cpp`; see `references/implementation-review.md` N1–N3):
+  * the post-applet `NeutralGate` is armed with oriented bits, so a sideways single Joy-Con's confirming press no longer leaks through as A after 120 ms;
+  * `pressed` is 0 on the frame `kEvConnected` arrives (`held` unchanged);
+  * `Events(p)` right after `ShowPairingApplet()` covers the updates before and after the applet.
+* **Original Xbox White/Black** (`buttons.h`): aliases `kXboxWhite`/`kXboxBlack` of the shoulder roles (no new enum values; Xbox 360 callers unchanged), `OrigLabel(kXbox, …)` labels, manifest names in `check_controls.py`, and "White/Black button" rejected in player-facing text.
+* **Docs:** digital triggers and pressure-sensitive buttons (0xFF/0), `NpadGc` not accepted, the latching decision (kept out of the core, with a design for later), the hold type, the libnx cancel path (re-checked against libnx master).
+* **Licensing consistency:** `candidates/commons-evan-amos/` and `generated/` are Public Candidate content everywhere (README, CREDITS, licensing, controller README, `.gitignore`); `street12/`, `gemini-*` and `_PRIVATE` files stay private.
+* **Repository size:** `docs/asset-distribution.md` documents the split; `.gitignore` keeps the eight full-resolution files (40.9 MB, 92.3 % of the old Public Candidate) out of git. Nothing deleted.
+* **Tooling:** `tests/host/build.sh` (POSIX twin of `build_msvc.bat`); `PACKAGE.md` gives the full POSIX test command; `dist/make_packages.py --out DIR`, and `.sh` files are packaged executable.
+* **`AI-PROMPT.md`:** a copy-pasteable integration prompt with placeholders, linked from the README and getting started (CC0).
+* Tests: 3,260 host assertions (9 new); 2 new Python tests (40 in total).
+
+## 0.2.0-draft (2026-12-14): development draft FROZEN
+Frozen pending practical integration in a port, hardware testing and the maintainer's approval for public release.
+Still **not hardware-validated**.
+
+* **Preferred realistic controller candidates.** The maintainer's second Gemini set, generated from Evan-Amos's public-domain photographs only (shoulder-facing View1, front View2):
+  * originals kept untouched (SHA-256 verified);
+  * cleaned masters;
+  * landmarks (`gemini_pd_landmarks.json`);
+  * all six Street12-NX textures as PNG, A8R8G8B8 DDS and **DXT5** DDS;
+  * placement by landmarks without forcing Nintendo's geometry;
+  * every callout checked to land on its control, and the three known leaders recomputed;
+  * templates, example screens and comparison previews.
+* **Provenance review.** `tools/image_similarity.py` and `compare_provenance.py`, with calibration pairs:
+  * View1 is unrelated to Nintendo's angled photo at pixel level;
+  * View2 shows intermediate similarity to Nintendo's front photo and is flagged for the rights reviewer;
+  * no legal conclusion is drawn.
+* **New tools.**
+  * `tools/dxt5.py`: a BC3 encoder, decoder and DDS writer matching Street12-NX's container layout;
+  * `tools/image_similarity.py`;
+  * DXT5 checks in `validate_controller_assets.py`.
+
+  There are 38 Python tests in total.
+* `street12_targets.json`: Street12-NX's control positions as numbers only, derived from the cross-correlation-verified alignment.
+* **Disclaimer** (independent, unofficial, not affiliated with or endorsed by Nintendo) added to the README and the licensing doc. CREDITS now covers the Evan-Amos and Gemini candidate sets.
+* **Maintainer decision (2026-12-14):** the public-domain-reference Gemini images are approved from a visual and technical development standpoint, and remain the preferred realistic candidates. Public redistribution is pending a final rights review. The logo and wordmark are kept. The provenance (date, new conversation, Evan-Amos references only, prompt summary with its explicit prohibition on Nintendo promotional and commercial product photos) is recorded. The exact prompt is to follow. The model version and reference filenames are unconfirmed.
+* **Gemini image provenance documentation: complete** (2026-12-14). It records:
+  * the model, **Gemini 4 Hydrogen (Everyday help)**, and thinking level **High (Extra thorough)**, both confirmed by the maintainer's screenshot;
+  * the generation date, December 14, 2026, in a new conversation;
+  * the exact prompt, verbatim;
+  * the three reference photographs: `Nintendo-Switch-Pro-Controller-FL.jpg`, `-BR.jpg` and `-BR-2.jpg` (Evan-Amos, public domain), with Commons-matching SHA-1 values.
+
+  This supersedes the "unconfirmed" note in the entry above. Public redistribution is still pending the final rights review.
+* **Packaging and documentation only:**
+  * `docs/integration-checklist.md`, a one-page, engine-neutral map of the required integration topics;
+  * the `dist/` packages `NX-Controller-Guide-v0.2.0-draft-Private.zip` and `NX-Controller-Guide-v0.2.0-draft-Public-Candidate.zip`, not published.
+* The first Gemini set is relabelled a restricted alternative. Nothing was deleted: the Street12-NX photos, both Gemini sets, the Evan-Amos photos and views, and the vector diagram all remain, each documented.
+
+## 0.1.1-draft (2026-12-14)
+Still **not hardware-validated**.
+
+* **Barnyard-NX source review** (v0.92.0 archive). It replaces the binary-only notes:
+  * `references/Barnyard-NX.md` rewritten;
+  * implementation review findings B1–B7;
+  * new: inline private-use text glyphs (`docs/button-prompts.md` §6);
+  * new: label mapping as a documented exception (`docs/input-mapping.md` §2);
+  * new: runtime repair of baked loading-card prompts (`docs/instructional-loading-screens.md`);
+  * texture-override safety rules (`docs/texture-replacement.md`).
+* **Lessons learned** sections for controller settings and instructional loading screens, from Street12-NX and Barnyard-NX.
+* **Authentic Pro Controller images: open-licence research.**
+  * Found: a public-domain angled photo and a rear photo (Evan-Amos, Wikimedia Commons). Transparent cutouts were made and kept in `assets/controllers/candidates/`, git-ignored, pending approval.
+  * No open front view or verifiable 3D model was found. A shooting specification for an original front photo is in `assets/controllers/README.md`.
+  * The existing Street12-NX images stay private and unchanged, by the maintainer's decision.
+* New tool `tools/cutout_white.py`, with 2 tests (15 Python tests in total).
+* Hardware validation items 22–24.
+* **Generated Street12-NX screen views (candidates).** Built from Evan-Amos's public-domain photos:
+  * an angled master and a front master;
+  * the loading-screen texture (`c5c5aa5b…`) and the Customise Controls texture (`91c12ac7…`), both 512×256;
+  * the Select Sides icon (`475c9224…`, 256×128) and the empty-place silhouette (`9d297de2…`, 128×64);
+  * control anchors, a fit report and previews.
+
+  They are git-ignored and not used anywhere. The existing Street12-NX images are unchanged.
+* New tool `tools/photo_fit.py` (landmark fit: similarity, inside-constrained, affine, homography; supersampled premultiplied rendering), with 4 tests (19 Python tests in total), plus the example spec `examples/controller-diagram/photo_views.example.json` and the generator `make_street12_candidate_views.py`.
+* **Gemini-generated controller images** (the maintainer's View1–View4) prepared as the **preferred realistic candidates**:
+  * originals kept untouched and verified by SHA-256;
+  * cleaned copies (`tools/clean_alpha.py`: stray alpha specks, pinholes, edge halo);
+  * landmarks for all four masters (`examples/controller-diagram/gemini_landmarks.json`);
+  * the Street12-NX texture candidates for the loading screens, Advanced cards, In-Game Manual (with recomputed leaders), Customise Controls, the Select Sides icon and the empty place, as PNG and A8R8G8B8 DDS;
+  * every control within 0.73 px of the console-verified positions;
+  * before/after previews, templates and example screens;
+  * the reproducible script `make_gemini_street12_textures.py`;
+  * provenance and rights notes: View3 and View4 closely reproduce Nintendo's product photographs, and AI generation does not clear rights.
+* New tools `tools/clean_alpha.py` and `tools/validate_controller_assets.py`, and `photo_fit.match_offsets` (cross-correlation alignment). 29 Python tests in total, including asset-validation tests that run when the private assets are present.
+
+## 0.1.0-draft (2026-12-13)
+
+First draft. It is **not hardware-validated**.
+
+* `include/nxci`: buttons, console mode and pairing plan (1–8 players, HOS 8.0.0+ cap), `PairingTrigger` (driven by game state, with three policies), `PlayerSlotTable` (system numbering, grace, locking during a match), `BindingTable` / `ContextMapper` / `ResolvePrompt` / `ActionTable`, sideways Joy-Cons, `NeutralGate`, `SettingsStore` and `PromptChoiceScreen`.
+* `switch/`: `ControllerManager` (libnx 4.x). It has no allocation in its per-frame path, and it classifies applet cancellation.
+* Examples:
+  * a buildable hardware-test NRO (`examples/controller-manager`)
+  * the pairing integration
+  * manifest export
+  * the controls-screen model
+  * the first-launch flow
+  * a diagram-fit spec
+* Tools:
+  * `prompt_fit.py`
+  * `diagram_fit.py`
+  * `check_controls.py` (with `--generated`)
+  * `make_assets.py`
+  * `nxci_dds.py`
+* Assets:
+  * the Kenney Nintendo Switch set (CC0)
+  * an original controller-diagram template, a loading-screen template and a prompt-selection template
+  * previews
+  * the Street12-NX Pro Controller images, inventoried and kept restricted
+* Docs: 15 guides, 3 reference-port studies, an implementation review and the list of hardware validation items.

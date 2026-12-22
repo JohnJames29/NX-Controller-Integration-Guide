@@ -1,0 +1,52 @@
+{
+  "_comment": "Control centres in the cleaned Gemini masters' own pixels (assets/controllers/candidates/gemini-cleaned/ViewN_clean.png; the same pixels as the untouched originals, which share the geometry). Face buttons, -, +, Home, Capture and shoulder labels: centre of the printed letter/icon. Sticks: centre of the cap's top face. Dpad: centre of the cross. DpadLeft: the left arm's arrow. Logo: centre of the Switch logo icon. Measured by eye on zoomed grids, 2026-12-14; precision is the 'precision_px' of each view.",
+  "views": {
+    "View4": {
+      "file": "View4_clean.png",
+      "size": [2720, 1530],
+      "role": "Primary: instructional loading screens, Advanced cards, In-Game Manual, Customise Controls (Street12-NX's angled camera: top edge toward the viewer)",
+      "precision_px": 6,
+      "controls": {
+        "A": [2150, 933], "B": [1969, 1030], "X": [1977, 832], "Y": [1793, 933],
+        "Minus": [1075, 801], "Plus": [1646, 802], "Home": [1526, 926], "Capture": [1204, 921],
+        "LS": [745, 990], "RS": [1669, 1215], "Dpad": [1017, 1130], "DpadLeft": [912, 1130],
+        "ZL": [700, 305], "L": [717, 500], "ZR": [2023, 303], "R": [1999, 487], "Logo": [1360, 720]
+      }
+    },
+    "View3": {
+      "file": "View3_clean.png",
+      "size": [2336, 1752],
+      "role": "Front: Select Sides player icon and empty-place silhouette, other player-selection screens",
+      "precision_px": 6,
+      "controls": {
+        "A": [1891, 656], "B": [1725, 799], "X": [1725, 515], "Y": [1559, 656],
+        "Minus": [901, 496], "Plus": [1427, 490], "Home": [1313, 653], "Capture": [1011, 655],
+        "LS": [576, 646], "RS": [1423, 934], "Dpad": [833, 948], "Logo": [1160, 402],
+        "L": [747, 269], "R": [1619, 269]
+      },
+      "approximate": ["L", "R"]
+    },
+    "View1": {
+      "file": "View1_clean.png",
+      "size": [2336, 1752],
+      "role": "General-purpose angled view (top edge and USB-C visible; Evan-Amos 'BR' pose)",
+      "precision_px": 12,
+      "controls": {
+        "A": [1723, 802], "B": [1561, 889], "X": [1601, 655], "Y": [1439, 740],
+        "Minus": [926, 491], "Plus": [1357, 578], "Home": [1250, 692], "Capture": [996, 647],
+        "LS": [647, 568], "RS": [1300, 951], "Dpad": [817, 876], "Logo": [1133, 453]
+      }
+    },
+    "View2": {
+      "file": "View2_clean.png",
+      "size": [2336, 1752],
+      "role": "Optional angled view from front-left and above (Evan-Amos 'FL' pose)",
+      "precision_px": 12,
+      "controls": {
+        "A": [1880, 598], "B": [1693, 672], "X": [1755, 473], "Y": [1584, 543],
+        "Minus": [1071, 336], "Plus": [1501, 423], "Home": [1365, 510], "Capture": [1120, 461],
+        "LS": [747, 406], "RS": [1407, 747], "Dpad": [891, 637], "Logo": [1295, 349]
+      }
+    }
+  }
+}

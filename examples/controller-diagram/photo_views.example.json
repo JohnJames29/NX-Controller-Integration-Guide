@@ -1,0 +1,211 @@
+{
+ "_comment": "Example spec for tools/photo_fit.py: the levelled Evan-Amos 'BR' Pro Controller photo (public domain) fitted to the control positions of Street12-NX's loading-card diagram (c5c5aa5b2918104c) and Customise Controls diagram (91c12ac7ab9c27f8). Landmarks: source px of the 180-degree-rotated cutout. Targets: control centres measured on the decoded Street12-NX textures; 91c12ac7 = c5c5 targets mapped by CUSTOMISE_FIT's refinement (x' = 1.015x + 1.03, y' = 1.015y - 4.3). The full candidate set (masters, Select Sides icon and silhouette, anchors) is built by make_street12_candidate_views.py. Run: python tools/photo_fit.py examples/controller-diagram/photo_views.example.json --report <out.md>",
+ "base": "../../assets/controllers/candidates",
+ "views": [
+  {
+   "name": "angled-top-edge",
+   "source": "commons-evan-amos/pro_controller_br_cutout.png",
+   "rotate180": true,
+   "landmarks": {
+    "A": [
+     3627,
+     1869
+    ],
+    "B": [
+     3318,
+     2033
+    ],
+    "X": [
+     3420,
+     1612
+    ],
+    "Y": [
+     3113,
+     1754
+    ],
+    "Dpad": [
+     1786,
+     1979
+    ],
+    "Minus": [
+     2069,
+     1328
+    ],
+    "Plus": [
+     2952,
+     1476
+    ],
+    "Home": [
+     2690,
+     1679
+    ],
+    "LS": [
+     1478,
+     1540
+    ],
+    "RS": [
+     2775,
+     2200
+    ],
+    "L": [
+     1417,
+     758
+    ],
+    "R": [
+     3420,
+     1050
+    ]
+   },
+   "outputs": [
+    {
+     "name": "loading-screen (c5c5aa5b2918104c, 512x256)",
+     "canvas": [
+      512,
+      256
+     ],
+     "targets": {
+      "A": [
+       353,
+       147
+      ],
+      "B": [
+       319,
+       168
+      ],
+      "X": [
+       320,
+       132
+      ],
+      "Y": [
+       286,
+       150
+      ],
+      "Dpad": [
+       138,
+       188
+      ],
+      "Minus": [
+       149,
+       125
+      ],
+      "Plus": [
+       257,
+       124
+      ],
+      "Home": [
+       236,
+       147
+      ],
+      "LS": [
+       83,
+       148
+      ],
+      "RS": [
+       260,
+       191
+      ],
+      "L": [
+       82,
+       67
+      ],
+      "R": [
+       325,
+       66
+      ]
+     },
+     "weights": {
+      "Minus": 0.3,
+      "Plus": 0.3,
+      "Home": 0.3,
+      "L": 0.5,
+      "R": 0.5
+     },
+     "keep_inside": [
+      1,
+      4,
+      408,
+      254
+     ],
+     "out": "generated/example_loading_screen.png",
+     "preview": "generated/example_loading_screen_fit.png",
+     "model": "similarity-inside",
+     "inside_scale": "largest"
+    },
+    {
+     "name": "controller-settings (91c12ac7ab9c27f8, 512x256)",
+     "canvas": [
+      512,
+      256
+     ],
+     "targets": {
+      "A": [
+       359.3,
+       144.9
+      ],
+      "B": [
+       324.8,
+       166.2
+      ],
+      "X": [
+       325.8,
+       129.7
+      ],
+      "Y": [
+       291.3,
+       147.9
+      ],
+      "Dpad": [
+       141.1,
+       186.5
+      ],
+      "Minus": [
+       152.3,
+       122.6
+      ],
+      "Plus": [
+       261.9,
+       121.6
+      ],
+      "Home": [
+       240.6,
+       144.9
+      ],
+      "LS": [
+       85.3,
+       145.9
+      ],
+      "RS": [
+       264.9,
+       189.6
+      ],
+      "L": [
+       84.3,
+       63.7
+      ],
+      "R": [
+       330.9,
+       62.7
+      ]
+     },
+     "weights": {
+      "Minus": 0.3,
+      "Plus": 0.3,
+      "Home": 0.3,
+      "L": 0.5,
+      "R": 0.5
+     },
+     "keep_inside": [
+      1,
+      4,
+      410,
+      254
+     ],
+     "out": "generated/example_controller_settings.png",
+     "preview": "generated/example_controller_settings_fit.png",
+     "model": "similarity-inside",
+     "inside_scale": "largest"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "_comment": "Street12-NX control positions in its console-verified textures (texture px), measured by cross-correlation: the previous Gemini View4/View3 were aligned to Street12-NX's decoded textures (every control within 0.73 px, tools/photo_fit.py match_offsets), and their landmarks (letter/icon centres, stick-cap centres, D-pad centre and left arrow) were mapped through that alignment. Same landmark definitions as gemini_pd_landmarks.json. Numbers only; no image data. Leader callouts: the game's fixed markers and Street12-NX's own endpoints and rims (tools/street12_make_glyphs.py, read-only reference).",
+ "c5c5aa5b2918104c": {
+  "size": [512, 256],
+  "screen": "instructional loading screens (+ .manual In-Game Manual, .advanced Advanced cards)",
+  "keep_inside": [408, 256],
+  "controls": {
+   "A": [353.2, 150.3],
+   "B": [319.0, 168.7],
+   "X": [320.5, 131.2],
+   "Y": [285.6, 150.3],
+   "Minus": [149.6, 125.3],
+   "Plus": [257.8, 125.5],
+   "Home": [235.1, 149.0],
+   "Capture": [174.1, 148.0],
+   "LS": [87.1, 161.1],
+   "RS": [262.1, 203.7],
+   "Dpad": [138.6, 187.6],
+   "DpadLeft": [118.8, 187.6],
+   "ZL": [78.6, 31.4],
+   "L": [81.8, 68.3],
+   "ZR": [329.2, 31.0],
+   "R": [324.6, 65.8]
+  },
+  "max_alignment_error_px": 0.73
+ },
+ "91c12ac7ab9c27f8": {
+  "size": [512, 256],
+  "screen": "Customise Controls / pause Controls page",
+  "keep_inside": [414, 256],
+  "controls": {
+   "A": [359.5, 148.3],
+   "B": [324.7, 167.0],
+   "X": [326.2, 128.9],
+   "Y": [290.9, 148.3],
+   "Minus": [152.9, 123.0],
+   "Plus": [262.6, 123.2],
+   "Home": [239.6, 147.0],
+   "Capture": [177.7, 146.0],
+   "LS": [89.4, 159.3],
+   "RS": [267.0, 202.6],
+   "Dpad": [141.7, 186.2],
+   "DpadLeft": [121.5, 186.2],
+   "ZL": [80.8, 27.6],
+   "L": [84.0, 65.1],
+   "ZR": [335.1, 27.2],
+   "R": [330.5, 62.6]
+  },
+  "max_alignment_error_px": 0.5
+ },
+ "475c92245ee8ea73": {
+  "size": [256, 128],
+  "screen": "Select Sides player icon",
+  "placement_rule": {
+   "box": [
+    5,
+    5,
+    124,
+    87
+   ],
+   "zoom": 0.88,
+   "valign": 0.0
+  },
+  "street12_visible_box": [
+   12,
+   5,
+   116,
+   77
+  ]
+ },
+ "9d297de2f1e68c6e": {
+  "size": [128, 64],
+  "screen": "Select Sides empty place",
+  "placement_rule": {
+   "box": [
+    0,
+    0,
+    92,
+    64
+   ],
+   "zoom": 0.88,
+   "valign": 0.0
+  },
+  "street12_visible_box": [
+   6,
+   0,
+   128,
+   57
+  ]
+ },
+ "leaders": {
+  "manual": [
+   [
+    "Move Player",
+    [25.5, 170.0],
+    "LS",
+    [85.1, 146.5],
+    35.0
+   ],
+   [
+    "Tactics",
+    [93.5, 205.0],
+    "DpadLeft",
+    [121.0, 180.5],
+    9.0
+   ],
+   [
+    "Through Pass / Rush GK",
+    [353.5, 124.0],
+    "X",
+    [319.9, 131.2],
+    15.0
+   ]
+  ],
+  "advanced": [
+   [
+    "Tactics",
+    [93.5, 205.0],
+    "DpadLeft",
+    [121.0, 180.5],
+    9.0
+   ],
+   [
+    "Through Pass / Rush GK",
+    [353.5, 124.0],
+    "X",
+    [319.9, 131.2],
+    15.0
+   ]
+  ]
+ },
+ "touching_markers": [
+  "ZL",
+  "ZR",
+  "L",
+  "R",
+  "Y",
+  "A",
+  "B"
+ ],
+ "customise_markers": [
+  "A",
+  "B",
+  "X",
+  "Y"
+ ],
+ "tolerance_px": 4.5
+}

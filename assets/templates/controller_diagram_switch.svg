@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512" viewBox="0 0 1024 512">
+  <rect x="200.0" y="52.0" width="170.0" height="60.0" rx="22.0" fill="#43464d" stroke="#70747d" stroke-width="2.0"/>
+  <text x="285.0" y="80.0" font-size="26.0" fill="#f2f2f2" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="bold">ZL</text>
+  <rect x="180.0" y="104.0" width="210.0" height="58.0" rx="24.0" fill="#3a3d43" stroke="#70747d" stroke-width="2.0"/>
+  <text x="285.0" y="133.0" font-size="26.0" fill="#f2f2f2" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="bold">L</text>
+  <rect x="654.0" y="52.0" width="170.0" height="60.0" rx="22.0" fill="#43464d" stroke="#70747d" stroke-width="2.0"/>
+  <text x="739.0" y="80.0" font-size="26.0" fill="#f2f2f2" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="bold">ZR</text>
+  <rect x="634.0" y="104.0" width="210.0" height="58.0" rx="24.0" fill="#3a3d43" stroke="#70747d" stroke-width="2.0"/>
+  <text x="739.0" y="133.0" font-size="26.0" fill="#f2f2f2" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="bold">R</text>
+  <ellipse cx="262.0" cy="352.0" rx="118.0" ry="140.0" fill="#2c2e33" stroke="#70747d" stroke-width="2.0"/>
+  <ellipse cx="762.0" cy="352.0" rx="118.0" ry="140.0" fill="#2c2e33" stroke="#70747d" stroke-width="2.0"/>
+  <rect x="168.0" y="148.0" width="688.0" height="204.0" rx="96.0" fill="#2c2e33" stroke="#70747d" stroke-width="2.0"/>
+  <ellipse cx="512.0" cy="330.0" rx="262.0" ry="76.0" fill="#2c2e33"/>
+  <ellipse cx="262.0" cy="352.0" rx="116.0" ry="138.0" fill="#2c2e33"/>
+  <ellipse cx="762.0" cy="352.0" rx="116.0" ry="138.0" fill="#2c2e33"/>
+  <rect x="170.0" y="150.0" width="684.0" height="200.0" rx="94.0" fill="#2c2e33"/>
+  <ellipse cx="300.0" cy="238.0" rx="54.0" ry="54.0" fill="#17181b"/>
+  <ellipse cx="300.0" cy="238.0" rx="38.9" ry="38.9" fill="#43464d" stroke="#70747d" stroke-width="2.0"/>
+  <ellipse cx="622.0" cy="338.0" rx="50.0" ry="50.0" fill="#17181b"/>
+  <ellipse cx="622.0" cy="338.0" rx="36.0" ry="36.0" fill="#43464d" stroke="#70747d" stroke-width="2.0"/>
+  <ellipse cx="402.0" cy="338.0" rx="52.0" ry="52.0" fill="#17181b"/>
+  <rect x="362.0" y="325.0" width="80.0" height="26.0" rx="5.0" fill="#43464d"/>
+  <rect x="389.0" y="298.0" width="26.0" height="80.0" rx="5.0" fill="#43464d"/>
+  <ellipse cx="740.0" cy="186.0" rx="27.0" ry="27.0" fill="#17181b" stroke="#70747d" stroke-width="2.0"/>
+  <text x="740.0" y="186.0" font-size="28.0" fill="#f2f2f2" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="bold">X</text>
+  <ellipse cx="792.0" cy="238.0" rx="27.0" ry="27.0" fill="#17181b" stroke="#70747d" stroke-width="2.0"/>
+  <text x="792.0" y="238.0" font-size="28.0" fill="#f2f2f2" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="bold">A</text>
+  <ellipse cx="740.0" cy="290.0" rx="27.0" ry="27.0" fill="#17181b" stroke="#70747d" stroke-width="2.0"/>
+  <text x="740.0" y="290.0" font-size="28.0" fill="#f2f2f2" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="bold">B</text>
+  <ellipse cx="688.0" cy="238.0" rx="27.0" ry="27.0" fill="#17181b" stroke="#70747d" stroke-width="2.0"/>
+  <text x="688.0" y="238.0" font-size="28.0" fill="#f2f2f2" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Y</text>
+  <ellipse cx="432.0" cy="196.0" rx="16.0" ry="16.0" fill="#17181b" stroke="#70747d" stroke-width="2.0"/>
+  <text x="432.0" y="195.0" font-size="28.0" fill="#f2f2f2" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="bold">-</text>
+  <ellipse cx="592.0" cy="196.0" rx="16.0" ry="16.0" fill="#17181b" stroke="#70747d" stroke-width="2.0"/>
+  <text x="592.0" y="195.0" font-size="28.0" fill="#f2f2f2" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="bold">+</text>
+  <rect x="445.0" y="241.0" width="26.0" height="26.0" rx="4.0" fill="#17181b" stroke="#70747d" stroke-width="2.0"/>
+  <ellipse cx="566.0" cy="254.0" rx="16.0" ry="16.0" fill="#17181b" stroke="#70747d" stroke-width="2.0"/>
+  <ellipse cx="566.0" cy="254.0" rx="6.0" ry="6.0" fill="#70747d"/>
+</svg>

@@ -1,0 +1,35 @@
+# Restricted reference material: never commit (see assets/controllers/README.md).
+assets/controllers/street12/
+private/
+
+# Build output
+build/
+*.o
+*.d
+*.elf
+*.nro
+*.nacp
+*.map
+tests/host/nxci_tests
+tests/host/nxci_tests.exe
+__pycache__/
+*.pyc
+tests/host/out/
+tests/host/nxci_tests*
+examples/controller-manager/build/
+
+# Controller candidates (policy: the folder table at the top of assets/controllers/README.md).
+# Unapproved / restricted: every Gemini set and anything marked _PRIVATE. Never commit.
+assets/controllers/candidates/gemini-*/
+*_PRIVATE*
+# Openly licensed (Public Candidate): candidates/commons-evan-amos/ and candidates/generated/ may be committed, EXCEPT
+# the eight full-resolution photos and masters (~40.9 MB): they ship only in the Photo-Masters release asset and the
+# Private package (docs/asset-distribution.md; list kept in step with PHOTO_MASTERS in dist/make_packages.py). Do not force-add them.
+assets/controllers/candidates/commons-evan-amos/Nintendo-Switch-Pro-Controller-*.jpg
+assets/controllers/candidates/commons-evan-amos/pro_controller_*_cutout.png
+assets/controllers/candidates/generated/pro_controller_*_master.png
+
+# Release packages (unpublished; see CHANGELOG). Everything in dist/ is ignored except the packager itself.
+# (dist/* rather than dist/: git cannot re-include a file inside an ignored directory.)
+dist/*
+!dist/make_packages.py

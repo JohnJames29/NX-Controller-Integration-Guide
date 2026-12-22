@@ -1,0 +1,76 @@
+{
+  "_comment": "Example manifest for a fictional Xbox 360 street-football game. Bindings and presets mirror what the C++ tables say (examples/input-mapping); screens list what each instructional screen SHOWS. Check with: python tools/check_controls.py examples/instructional-screens/controls.example.json",
+  "game": "Example Street Football",
+  "original_platform": "xbox360",
+  "menu_confirm": "FaceBottom",
+  "menu_cancel": "FaceRight",
+  "bindings": {
+    "menu": {
+      "FaceBottom": "A", "FaceRight": "B", "FaceLeft": "X", "FaceTop": "Y",
+      "ShoulderL": "L", "ShoulderR": "R", "TriggerL": "ZL", "TriggerR": "ZR",
+      "Start": "PLUS", "Back": "MINUS", "StickClickL": "LSTICK", "StickClickR": "RSTICK",
+      "DpadUp": "UP", "DpadDown": "DOWN", "DpadLeft": "LEFT", "DpadRight": "RIGHT"
+    },
+    "gameplay": {
+      "FaceBottom": "B", "FaceRight": "A", "FaceLeft": "Y", "FaceTop": "X",
+      "ShoulderL": "L", "ShoulderR": "R", "TriggerL": "ZL", "TriggerR": "ZR",
+      "Start": "PLUS", "Back": "MINUS", "StickClickL": "LSTICK", "StickClickR": "RSTICK",
+      "DpadUp": "UP", "DpadDown": "DOWN", "DpadLeft": "LEFT", "DpadRight": "RIGHT"
+    }
+  },
+  "actions": {
+    "pass":        {"label": "Pass",                 "context": "gameplay"},
+    "shoot":       {"label": "Shoot",                "context": "gameplay"},
+    "through":     {"label": "Through Pass",         "context": "gameplay"},
+    "lob":         {"label": "Lob Pass",             "context": "gameplay"},
+    "sprint":      {"label": "Sprint",               "context": "gameplay"},
+    "ball_control":{"label": "Street Ball Control",  "context": "gameplay"},
+    "tactics":     {"label": "Tactics",              "context": "gameplay"}
+  },
+  "presets": {
+    "Classic":   {"pass": "FaceBottom", "shoot": "FaceRight", "through": "FaceTop", "lob": "FaceLeft",
+                  "sprint": "TriggerR", "ball_control": "TriggerL", "tactics": "DpadLeft"},
+    "Alternate": {"pass": "FaceLeft", "shoot": "FaceTop", "through": "FaceRight", "lob": "FaceBottom",
+                  "sprint": "TriggerR", "ball_control": "TriggerL", "tactics": "DpadLeft"}
+  },
+  "screens": [
+    {
+      "id": "loading_card_basic_offence",
+      "kind": "controller instructional loading screen",
+      "describes": "gameplay",
+      "preset": "Classic",
+      "static_texture": true,
+      "statements": [
+        {"action": "ball_control", "shows": "ZL"},
+        {"action": "sprint", "shows": "ZR"},
+        {"action": "shoot", "shows": "A"},
+        {"action": "pass", "shows": "B"},
+        {"action": "through", "shows": "X"},
+        {"action": "lob", "shows": "Y"},
+        {"action": "tactics", "shows": "LEFT"}
+      ],
+      "text": ["Hold ZR to sprint past defenders.", "Press B to pass, A to shoot."]
+    },
+    {
+      "id": "controls_page_footer",
+      "kind": "menu footer",
+      "describes": "menu",
+      "statements": [
+        {"orig": "FaceBottom", "meaning": "Select", "shows": "A"},
+        {"orig": "FaceRight", "meaning": "Back", "shows": "B"}
+      ]
+    },
+    {
+      "id": "customise_controls_alternate",
+      "kind": "controller settings (runtime labels)",
+      "describes": "gameplay",
+      "preset": "Alternate",
+      "statements": [
+        {"action": "pass", "shows": "Y"},
+        {"action": "shoot", "shows": "X"},
+        {"action": "through", "shows": "A"},
+        {"action": "lob", "shows": "B"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "_comment": "Control centres in the cleaned masters' own pixels (assets/controllers/candidates/gemini-pd-cleaned/ViewN_clean.png; same geometry as the untouched originals in gemini-public-domain-reference/). Gemini images generated from Evan-Amos's public-domain photographs only (see assets/controllers/README.md). Face buttons, -, +, Home, Capture, shoulder labels: centre of the printed letter/icon. Sticks: centre of the cap. Dpad: centre of the cross; DpadLeft: the left arm's arrow. Logo: the Switch logo icon. Measured by eye on zoomed grids, 2026-12-14.",
+  "views": {
+    "View1": {
+      "file": "View1_clean.png",
+      "size": [2336, 1752],
+      "role": "Shoulder-facing (top edge toward the viewer): instructional loading screens, Advanced cards, In-Game Manual, Customise Controls",
+      "precision_px": 6,
+      "controls": {
+        "A": [1907, 923], "B": [1738, 1043], "X": [1745, 810], "Y": [1577, 927],
+        "Minus": [895, 774], "Plus": [1437, 772], "Home": [1321, 914], "Capture": [1014, 905],
+        "LS": [561, 962], "RS": [1423, 1196], "Dpad": [835, 1154], "DpadLeft": [730, 1155],
+        "ZL": [583, 398], "L": [572, 467], "ZR": [1755, 396], "R": [1761, 469], "Logo": [1169, 671]
+      }
+    },
+    "View2": {
+      "file": "View2_clean.png",
+      "size": [2336, 1752],
+      "role": "Front-facing: Select Sides player icon and empty-place silhouette, player-selection screens, controller icons",
+      "precision_px": 6,
+      "controls": {
+        "A": [1843, 606], "B": [1691, 740], "X": [1690, 474], "Y": [1536, 606],
+        "Minus": [923, 457], "Plus": [1415, 457], "Home": [1309, 603], "Capture": [1026, 608],
+        "LS": [627, 602], "RS": [1427, 884], "Dpad": [864, 876], "Logo": [1167, 351],
+        "L": [623, 249], "R": [1718, 249]
+      },
+      "approximate": ["L", "R"]
+    }
+  }
+}
