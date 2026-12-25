@@ -26,6 +26,15 @@ Status: draft. Every finding below comes from source inspection unless marked ot
 | S14 | Low | Advanced Offence and Defence cards were "deferred" in v0.90 and fixed in v0.91 with a marker variant. The marker is a census-picked texture, which is fragile if the game reuses it elsewhere. | notes | Keep the variant, and add a regression capture of each card to the release checklist |
 | S15 | Low | The handheld multiplayer LED mismatch (No1 lights player 1 but is player 2) is not explained to players | — | Add a one-line note on the multiplayer screen |
 
+Status in Street12-NX v1.0.0 (`33d4b46a`, source inspection; see [Street12-NX.md](Street12-NX.md#v100-2026-12-25-controller-changes)):
+
+* **S1 fixed**: the L+R+ZR shortcut is removed (`288796ed`).
+* **S2 mitigated**: L+R+ZL is off by default (`input_lr_zl_ab_lap = false`, port 715); the code remains behind the setting.
+* **S3 gone with S1 and S2** in default settings.
+* **S4 and S5 still present.**
+* **S12**: still polled per guest read; the right-stick flick loss it caused is fixed (the maintainer confirmed it on the Switch OLED) by a tracker that only the game's real read consumes, plus outer-ring stick normalisation (`f383e8e7`).
+* **New, fixed**: the Select Sides colour strip left a gap under the Pro Controller until its texture was replaced too (`768127a7`).
+
 **What Street12-NX does better than anything else surveyed:**
 
 * the fitted diagram placement with leaders and context variants;

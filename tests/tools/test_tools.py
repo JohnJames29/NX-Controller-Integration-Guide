@@ -19,6 +19,7 @@ import clean_alpha  # noqa: E402
 import cutout_white  # noqa: E402
 import validate_controller_assets as vca  # noqa: E402
 import diagram_fit  # noqa: E402
+import highlight_strip  # noqa: E402
 import dxt5  # noqa: E402
 import image_similarity  # noqa: E402
 import photo_fit  # noqa: E402
@@ -285,6 +286,46 @@ class ValidateAssets(unittest.TestCase):
             rep = vca.Report()
             vca.validate_texture(rep, p)
             self.assertEqual(rep.failed, 1)
+
+
+def pad_with_grips(size=(256, 128)):
+    """A pad-like icon: a body (rows 20-60, x 40-200) with two grips (x 40-80 and 160-200) down to row 90."""
+    im = Image.new('RGBA', size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([40, 20, 200, 60], 10, fill=(40, 40, 40, 255))
+    d.rounded_rectangle([40, 30, 80, 90], 12, fill=(40, 40, 40, 255))
+    d.rounded_rectangle([160, 30, 200, 90], 12, fill=(40, 40, 40, 255))
+    return im
+
+
+class HighlightStrip(unittest.TestCase):
+    ORIGIN, SCALE, FLOOR = (20.0, 50.0), 1.0, 80.0
+
+    def test_strip_fills_between_grips_flush(self):
+        icon = pad_with_grips()
+        strip = highlight_strip.cut_strip(icon, (128, 32), self.ORIGIN, self.SCALE, self.FLOOR)
+        self.assertEqual(highlight_strip.max_gap(icon, strip, self.ORIGIN, self.SCALE, self.FLOOR), 0)
+        a = numpy.asarray(strip)[..., 3]
+        self.assertEqual(a[20, 100], 255)  # icon (120, 70): between the grips, under the belly
+        self.assertEqual(a[5, 5], 0)       # icon (25, 55): left of the controller
+        self.assertEqual(a[31, 100], 0)    # icon (120, 81): below the floor
+        self.assertTrue((numpy.asarray(strip)[..., :3] == 235).all())
+
+    def test_a_strip_for_another_pad_leaves_a_gap(self):
+        icon = pad_with_grips()
+        dome = Image.new('RGBA', (128, 32), (235, 235, 235, 0))
+        ImageDraw.Draw(dome).ellipse([60, 20, 140, 60], fill=(235, 235, 235, 255))  # a belly that is not this pad's
+        self.assertGreater(highlight_strip.max_gap(icon, dome, self.ORIGIN, self.SCALE, self.FLOOR), 3)
+
+    def test_cli_writes_strip_report_and_preview(self):
+        with tempfile.TemporaryDirectory() as d:
+            icon = os.path.join(d, 'icon.png')
+            pad_with_grips().save(icon)
+            rep = highlight_strip.main([icon, os.path.join(d, 'strip.png'), '--origin', '20,50', '--scale', '1',
+                                        '--floor', '80', '--preview', os.path.join(d, 'p.png')])
+            self.assertEqual(rep['max_gap_texels'], 0)
+            self.assertEqual(Image.open(os.path.join(d, 'strip.png')).size, (128, 32))
+            self.assertTrue(os.path.isfile(os.path.join(d, 'p.png')))
 
 
 GEMINI = os.path.join(ROOT, 'assets', 'controllers', 'candidates')

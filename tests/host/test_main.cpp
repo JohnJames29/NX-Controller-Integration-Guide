@@ -9,6 +9,7 @@
 #include <nxci/pairing.h>
 #include <nxci/player_slots.h>
 #include <nxci/settings_store.h>
+#include <nxci/stick.h>
 
 using namespace nxci;
 
@@ -347,6 +348,153 @@ static void TestActionTable() {
   CHECK(t.Physical(1, kSprint, play) == kSwZR);
 }
 
+// Optional stick-range normalisation and tap / flick latching (nxci/stick.h): off by default, then each feature.
+static RingSample Rs(uint64_t sn, uint64_t buttons, Stick l = {}, Stick r = {}) { return RingSample{sn, buttons, l, r}; }
+
+static void TestStickOptions() {
+  const StickOptions def;
+  CHECK(def.outer_ring_pct == 0 && !def.latch_taps && !def.latch_flicks_left && !def.latch_flicks_right);
+  CHECK(!def.Any() && !def.AnyLatch());
+
+  // Outer ring: off at 0 and 100; 88 % reads as full tilt; direction kept; capped; 1..49 act as 50.
+  const Stick s{12000, -5000};
+  CHECK(NormalizeOuterRing(s, 0).x == s.x && NormalizeOuterRing(s, 100).y == s.y);
+  CHECK(NormalizeOuterRing(Stick{28835, 0}, 88).x == 32767);         // 88 % of 32767 -> full tilt
+  CHECK(NormalizeOuterRing(Stick{0, -16000}, 88).y == -18182);      // 16000 / 0.88
+  const Stick d = NormalizeOuterRing(Stick{10000, 10000}, 88);
+  CHECK(d.x == d.y && d.x == 11364);                                // the angle is unchanged
+  const Stick full = NormalizeOuterRing(Stick{23170, 23170}, 88);   // already at the rim: capped, not past it
+  CHECK(StickRadius2(full) <= int64_t(32767) * 32767 + 32767 && full.x == full.y);
+  CHECK(NormalizeOuterRing(Stick{}, 88).x == 0 && NormalizeOuterRing(Stick{}, 88).y == 0);
+  CHECK(NormalizeOuterRing(Stick{10000, 0}, 20).x == 20000);        // 20 is taken as 50
+  StickOptions ring;
+  ring.outer_ring_pct = 88;
+  CHECK(ring.Any() && !ring.AnyLatch());
+
+  // Defaults: a latch that is never enabled changes nothing, whatever the ring holds.
+  {
+    InputLatch l;
+    RingSample a[] = {Rs(1, 0)};
+    l.ObserveRing(a, 1, def);
+    RingSample b[] = {Rs(2, kSwA, {}, Stick{30000, 0}), Rs(3, 0)};
+    l.ObserveRing(b, 2, def);
+    uint64_t held = 0;
+    Stick left{100, 0}, right{};
+    l.Resolve(held, left, right, def);
+    CHECK(held == 0 && left.x == 100 && right.x == 0);
+  }
+
+  StickOptions taps;
+  taps.latch_taps = true;
+  {
+    InputLatch l;
+    uint64_t held = 0;
+    Stick a{}, b{};
+    RingSample first[] = {Rs(10, kSwA), Rs(11, 0)};  // the first ring only primes: no stale tap at start-up
+    l.ObserveRing(first, 2, taps);
+    CHECK(l.Primed());
+    l.Resolve(held, a, b, taps);
+    CHECK(held == 0);
+    RingSample ring[] = {Rs(14, 0), Rs(13, kSwA | kSwZR), Rs(12, 0)};  // newest first, as libnx returns them
+    l.ObserveRing(ring, 3, taps);
+    held = 0;
+    l.Resolve(held, a, b, taps);
+    CHECK(held == (kSwA | kSwZR));                   // the tap made between two frames is seen for one frame
+    l.ObserveRing(ring, 3, taps);                    // the same samples again: already seen, not a second tap
+    held = 0;
+    l.Resolve(held, a, b, taps);
+    CHECK(held == 0);
+    // A button held at the last frame and released since is a release, not a tap.
+    RingSample hold[] = {Rs(15, kSwB)};
+    l.ObserveRing(hold, 1, taps);
+    held = kSwB;
+    l.Resolve(held, a, b, taps);
+    RingSample release[] = {Rs(16, kSwB), Rs(17, 0)};
+    l.ObserveRing(release, 2, taps);
+    held = 0;
+    l.Resolve(held, a, b, taps);
+    CHECK(held == 0);
+    // Reset (the applet closed, the source went away): the ring is primed again before anything is latched.
+    l.Reset();
+    RingSample after[] = {Rs(20, kSwA), Rs(21, 0)};
+    l.ObserveRing(after, 2, taps);
+    held = 0;
+    l.Resolve(held, a, b, taps);
+    CHECK(held == 0 && l.Primed());
+  }
+
+  StickOptions flick;
+  flick.latch_flicks_right = true;
+  {
+    InputLatch l;
+    uint64_t held = 0;
+    Stick left{}, right{};
+    RingSample p[] = {Rs(1, 0)};
+    l.ObserveRing(p, 1, flick);
+    l.Resolve(held, left, right, flick);
+    // Out and back between two frames: the game sees the peak once, then neutral.
+    RingSample f[] = {Rs(2, 0, Stick{25000, 0}, Stick{-26000, 3000}), Rs(3, 0, {}, Stick{-12000, 1000}), Rs(4, 0)};
+    l.ObserveRing(f, 3, flick);
+    left = right = Stick{};
+    l.Resolve(held, left, right, flick);
+    CHECK(right.x == -26000 && right.y == 3000);
+    CHECK(left.x == 0);                              // the left stick's flick is not latched (only the right is on)
+    left = right = Stick{};
+    l.Resolve(held, left, right, flick);
+    CHECK(right.x == 0 && right.y == 0);
+    // Too small for a flick (below 55 %).
+    RingSample small[] = {Rs(5, 0, {}, Stick{15000, 0}), Rs(6, 0)};
+    l.ObserveRing(small, 2, flick);
+    right = Stick{};
+    l.Resolve(held, left, right, flick);
+    CHECK(right.x == 0);
+    // Mid-return: peak 30000 against 20000 now (1.5x) is a flick; against 28000 (1.07x) it is just the stick moving.
+    RingSample mid[] = {Rs(7, 0, {}, Stick{0, 30000}), Rs(8, 0, {}, Stick{0, 20000})};
+    l.ObserveRing(mid, 2, flick);
+    right = Stick{0, 20000};
+    l.Resolve(held, left, right, flick);
+    CHECK(right.y == 30000);
+  }
+  {
+    InputLatch l;
+    uint64_t held = 0;
+    Stick left{}, right{};
+    RingSample p[] = {Rs(1, 0)};
+    l.ObserveRing(p, 1, flick);
+    l.Resolve(held, left, right, flick);
+    RingSample still[] = {Rs(2, 0, {}, Stick{30000, 0}), Rs(3, 0, {}, Stick{28000, 0})};
+    l.ObserveRing(still, 2, flick);
+    right = Stick{28000, 0};
+    l.Resolve(held, left, right, flick);
+    CHECK(right.x == 28000);                         // still pushed: the current position, not the peak
+    // Held at the last frame: a peak and a return before this frame is not taken (no stale peak while holding).
+    RingSample back[] = {Rs(4, 0, {}, Stick{32000, 0}), Rs(5, 0)};
+    l.ObserveRing(back, 2, flick);
+    right = Stick{};
+    l.Resolve(held, left, right, flick);
+    CHECK(right.x == 0);
+  }
+  {
+    // With the outer ring on, the flick's peak is normalised like the stick itself.
+    StickOptions both = flick;
+    both.outer_ring_pct = 88;
+    InputLatch l;
+    uint64_t held = 0;
+    Stick left{}, right{};
+    RingSample p[] = {Rs(1, 0)};
+    l.ObserveRing(p, 1, both);
+    l.Resolve(held, left, right, both);
+    RingSample f[] = {Rs(2, 0, {}, Stick{22000, 0}), Rs(3, 0)};
+    l.ObserveRing(f, 2, both);
+    right = Stick{};
+    l.Resolve(held, left, right, both);
+    CHECK(right.x == 25000);                         // 22000 / 0.88
+    right = Stick{8800, 0};
+    l.Resolve(held, left, right, both);
+    CHECK(right.x == 10000);
+  }
+}
+
 int main() {
   TestTables();
   TestPrompts();
@@ -360,6 +508,7 @@ int main() {
   TestOriginalXbox();
   TestSettings();
   TestActionTable();
+  TestStickOptions();
   std::printf("nxci host tests: %d passed, %d failed\n", g_pass, g_fail);
   return g_fail ? 1 : 0;
 }

@@ -90,7 +90,8 @@ The files are byte-identical in STREET12-NX-ultimate `dist/switch/street12-nx/te
 | `c5c5aa5b2918104c.manual.dds` | In-Game Manual controls pages 3–4. Shown while the manual's footer is drawn. Adds leader lines to Move Player, Tactics and Through Pass / Rush GK | 512 × 256 | (1, 10, 406, 230) | angled | `DIAGRAM_FIT` + leaders |
 | `c5c5aa5b2918104c.advanced.dds` | Advanced Offence / Advanced Defence loading cards. Shown while the 256×32 Tactics callout texture `add92b73bf683862` is bound. Adds leaders to Tactics and Through Pass / Rush GK | 512 × 256 | (1, 10, 406, 230) | angled | `DIAGRAM_FIT` + leaders |
 | `91c12ac7ab9c27f8.dds` | Customise Controls and the pause menu's Controls page (the game's own copy of the diagram) | 512 × 256 | (2, 6, 413, 229) | angled | `CUSTOMISE_FIT` (`DIAGRAM_FIT` refined: every face-button marker within 4.5 px of 17.5 px from its button) |
-| `475c92245ee8ea73.dds` | Select Sides, each player's controller icon (also the pairing-applet trigger marker) | 256 × 128 | (12, 5, 116, 77) | front | uniform fit to box (5, 5, 124, 87), zoom 0.88, top-aligned |
+| `475c92245ee8ea73.dds` | Select Sides, each player's controller icon (also the pairing-applet trigger marker) | 256 × 128 | (12, 5, 116, 77); v1.0.0: (12, 14, 116, 86) | front | uniform fit to box (5, 5, 124, 87), zoom 0.88, top-aligned; v1.0.0: box (5, 14, 124, 96), same size, 9 rows lower |
+| `49d1a59ed6fe3db0.dds` (v1.0.0) | Select Sides, the player's colour strip under each icon (tinted per player at the draw) | 128 × 32 | (3, 0, 83, 19) | front (alpha outline only) | the space between the grips under the belly, grown 2 texels, near white (235); strip texel (u, v) at icon texel (22.1 + 0.985u, 63.5 + 0.985v) |
 | `9d297de2f1e68c6e.dds` | Select Sides, empty player places (silhouette + light bar) | 128 × 64 | (6, 0, 128, 57) | front (alpha outline only) | silhouette of the front cutout, grain, bar rows 38–57 |
 
 The original Xbox 360 diagram in `c5c5aa5b…` and `91c12ac7…` occupied the box (11, 7, 382, 228) of the 512×256 texture. The replacement is deliberately placed by a fitted uniform scale and offset rather than by stretching it to that box. See `docs/controller-illustrations.md` for the method.
@@ -218,8 +219,9 @@ the logo reads upright.
 | `pro_controller_front_rectified_master.png` | Master for Select Sides | `street12/pro_controller_front_approved.jpg` (front) | 3151 × 2189 | (40, 39, 3112, 2150) | Front, re-projected | Full resolution, transparent |
 | `loading_screen_c5c5aa5b2918104c.png` | **Controller instructional loading screens** ("CONTROLS – BASIC OFFENCE / DEFENCE"), and the base for the `.manual` (In-Game Manual) and `.advanced` (Advanced cards) variants | `c5c5aa5b2918104c.dds` | 512 × 256 | (1, 3, 399, 254) | Angled | Undistorted, at the largest size inside Street12-NX's region (1, 4)–(408, 254) |
 | `controller_settings_91c12ac7ab9c27f8.png` | **Customise Controls**, and the pause menu's Controls page | `91c12ac7ab9c27f8.dds` | 512 × 256 | (1, 3, 399, 254) | Angled | Same rule, fitted to the Customise Controls positions |
-| `select_sides_icon_475c92245ee8ea73.png` | **Select Sides**, each player's controller icon (also the pairing-trigger marker texture) | `475c92245ee8ea73.dds` | 256 × 128 | (12, 5, 117, 77) | Front | Street12-NX's own rule: uniform fit to (5, 5, 124, 87), zoom 0.88, top-aligned. The old icon's box was (12, 5, 116, 77). |
-| `select_sides_empty_9d297de2f1e68c6e.png` | **Select Sides**, empty player places (silhouette + light bar) | `9d297de2f1e68c6e.dds` | 128 × 64 | (6, 0, 128, 57) | Front outline | The front view's outline in (0, 0, 92, 64) at zoom 0.88, in the game's measured style (grey ≈ 176, alpha ≈ 130, edge to 170, grain), plus the light bar (x 92–128, rows 38–57) |
+| `select_sides_icon_475c92245ee8ea73.png` | **Select Sides**, each player's controller icon (also the pairing-trigger marker texture) | `475c92245ee8ea73.dds` | 256 × 128 | (12, 14, 117, 86) | Front | Street12-NX v1.0.0's rule: uniform fit to (5, 14, 124, 96), zoom 0.88, top-aligned. Street12-NX's icon box is (12, 14, 116, 86). |
+| `select_sides_strip_49d1a59ed6fe3db0.png` | **Select Sides**, the player's colour strip under each icon | `49d1a59ed6fe3db0.dds` | 128 × 32 | (4, 8, 81, 19) | Front outline | `tools/highlight_strip.py` cut from the icon above at Street12-NX v1.0.0's strip placement; largest gap 0 texels. Thinner than Street12-NX's strip (rows 0–19) because this view's belly sits lower. |
+| `select_sides_empty_9d297de2f1e68c6e.png` | **Select Sides**, empty player places (silhouette + light bar) | `9d297de2f1e68c6e.dds` | 128 × 64 | (6, 7, 128, 63) | Front outline | The front view's outline in (0, 7, 92, 71) (Street12-NX v1.0.0) at zoom 0.88, in the game's measured style (grey ≈ 176, alpha ≈ 130, edge to 170, grain), plus the light bar (x 92–128, rows 38–57) |
 
 Supporting files:
 
@@ -228,7 +230,8 @@ Supporting files:
 | `anchors.json` | Control centres (A, B, X, Y, D-pad, −, +, Home, sticks, L, R) in each file's own pixels, for drawing arrows, callouts and labels |
 | `fit_report.md` | Per control: Street12-NX's position, the candidate's position, and the error |
 | `fit_loading_screen_….png`, `fit_controller_settings_….png` | 3× previews. Yellow crosses mark Street12-NX's control positions; green circles mark where the candidate puts each control. |
-| `preview_candidates_public_safe.png` | All six candidates on a dark UI colour. It contains no Street12-NX or game art. |
+| `preview_candidates_public_safe.png` | All candidates on a dark UI colour. It contains no Street12-NX or game art. |
+| `preview_select_sides_strip.png` | 3× preview: the Select Sides icon over its strip in four player tints, on a plain grey. No game art. |
 | `preview_masters.png` | Both masters side by side |
 | `compare_street12_vs_candidate_PRIVATE.png` | Street12-NX's decoded textures beside the candidates. **It contains the restricted photos, so it must never be published.** |
 
@@ -240,8 +243,9 @@ SHA-256:
 | `pro_controller_front_rectified_master.png` | `203180a6966a512512bd4c2ea85828deaea190f6f9ee3b4ce3e1c9ef874ee887` |
 | `loading_screen_c5c5aa5b2918104c.png` | `de6f0b069f4aa285287d53847085234d7747e3dbc42afffb8de254c89bc5d7af` |
 | `controller_settings_91c12ac7ab9c27f8.png` | `99a9cad3dc4b6cae1bbf959a3da99cad310d21ad2f01507f75bcbf6b90df7f44` |
-| `select_sides_icon_475c92245ee8ea73.png` | `4f9757cf76a2860b5a9577750630c8d01f40019c5981cb536a28a88cf58268ed` |
-| `select_sides_empty_9d297de2f1e68c6e.png` | `22b3f85a234e67d6539c3c78a5f3db848d53169662ebbf3028962493aee3b541` |
+| `select_sides_icon_475c92245ee8ea73.png` | `7c425e202307e8f14e486180970d51d36d893e282915047523fb80f6809046b5` |
+| `select_sides_empty_9d297de2f1e68c6e.png` | `67b9930e25f54cdd7c008b51950e1dd57f5c3657c3f955a660d3a20bfcbad3b7` |
+| `select_sides_strip_49d1a59ed6fe3db0.png` | `d16ada80ebb7c6aa12cc66972165cd00dd05e004ecc1aaf63914ace95c36bf57` |
 | `commons-evan-amos/pro_controller_br_cutout.png` (input) | `1befd51e9e5aea5cbbfb397782189ded859d9ac5cf88b8fd3f8195a1ae56214f` |
 
 The output is deterministic: rerunning the script reproduces these hashes. `photo_fit.py` with
@@ -253,7 +257,8 @@ The output is deterministic: rerunning the script reproduces these hashes. `phot
 |---|---|---|
 | Loading screens | Same region, same left-aligned composition, the full controller at about the same size | **RMS 30 px, max 45 px** (A 23, B 22, X 35, Y 33, D-pad 26, LS 39, RS 18) |
 | Customise Controls | Same | **RMS 26 px, max 41 px** |
-| Select Sides icon | Same box, within 1 px | Controls up to 15 px lower than on the old icon. Nothing points at them. |
+| Select Sides icon | Same box as v1.0.0's, within 1 px | Controls up to 15 px lower than on Street12-NX's icon. Nothing points at them. |
+| Select Sides strip | Flush under the grips (gap 0 texels) | n/a (outline only) |
 | Select Sides empty place | Same layout and style | n/a (outline only) |
 
 **Why the angled views cannot match the callouts exactly.** Street12-NX's photo was taken from much lower, almost level

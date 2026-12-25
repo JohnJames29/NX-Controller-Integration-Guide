@@ -12,8 +12,10 @@ Views and the Street12-NX screens they correspond to:
   * angled "top edge" view (camera on the shoulder-button side, above the faceplate): the loading-screen controller
     diagram (texture c5c5aa5b2918104c and its .manual/.advanced variants) and the Customise Controls / pause Controls
     diagram (91c12ac7ab9c27f8). Photographic: rotation and uniform scale only.
-  * front view: the Select Sides player icon (475c92245ee8ea73) and the empty-place silhouette (9d297de2f1e68c6e).
-    A perspective re-projection (homography) of the same photo's faceplate onto a straight-on layout.
+  * front view: the Select Sides player icon (475c92245ee8ea73), the player's colour strip under it
+    (49d1a59ed6fe3db0, cut from the icon's outline by tools/highlight_strip.py) and the empty-place silhouette
+    (9d297de2f1e68c6e). A perspective re-projection (homography) of the same photo's faceplate onto a straight-on
+    layout. Placement as in Street12-NX v1.0.0.
 
 Target positions are the control centres of Street12-NX's console-verified textures, so the residual tables show how
 far each control lands from where the game's callouts point.
@@ -31,6 +33,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import highlight_strip as hstrip  # noqa: E402
 import photo_fit as pf  # noqa: E402
 
 CAND = os.path.join(ROOT, 'assets', 'controllers', 'candidates')
@@ -56,6 +59,12 @@ PLANAR = ['Y', 'X', 'A', 'B', 'Dpad', 'Minus', 'Plus', 'Home']  # on the facepla
 # Select Sides icon 475c92245ee8ea73 (256x128): the front layout mapped by Street12-NX's placement of its front photo
 # (uniform 0.09565 from the cutout's visible box origin (56, 108), to (12, 5)).
 ICON = {k: [round(0.09565 * (x - 56) + 12, 1), round(0.09565 * (y - 108) + 5, 1)] for k, (x, y) in FRONT_LAYOUT.items()}
+# Select Sides in Street12-NX v1.0.0 (measured behaviour, see street12_targets.json): the icon's box moved 9 rows down,
+# same size, so its belly sits on the strip quad's top row; the empty place's box 7 rows down. The colour strip
+# (128x32) is a second quad: strip texel (u, v) at icon texel (STRIP_X + STRIP_S * u, STRIP_Y + STRIP_S * v).
+ICON_BOX, ICON_SHIFT = (5, 14, 124, 96), 9
+EMPTY_BOX = (0, 7, 92, 71)
+STRIP_X, STRIP_Y, STRIP_S, STRIP_FLOOR, STRIP_TOP = 22.1, 63.5, 0.985, 82.0, 56.0
 WEIGHTS = {'Minus': 0.3, 'Plus': 0.3, 'Home': 0.3, 'L': 0.5, 'R': 0.5}
 
 
@@ -116,7 +125,7 @@ def silhouette(front):
     """The Select Sides empty place (128x64): the front view's outline in light grey with a faint grain, plus the
     soft light bar the game draws beside it (measured on the game's own texture: grey about 176, alpha about 130,
     edge to 170; bar x 92-128, rows 38-57, colour 247)."""
-    a = box_fit_alpha(front, (128, 64), (0, 0, 92, 64), zoom=0.88)
+    a = box_fit_alpha(front, (128, 64), EMPTY_BOX, zoom=0.88)
     edge = np.asarray(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.FIND_EDGES)).astype(np.float32)
     rng = np.random.default_rng(12)
     out = np.zeros((64, 128, 4), np.float32)
@@ -139,9 +148,11 @@ def contact_sheet():
              ('loading_screen_c5c5aa5b2918104c.png', 'Loading screen 512x256'),
              ('controller_settings_91c12ac7ab9c27f8.png', 'Customise Controls 512x256'),
              ('select_sides_icon_475c92245ee8ea73.png', 'Select Sides icon 256x128'),
-             ('select_sides_empty_9d297de2f1e68c6e.png', 'Select Sides empty place 128x64')]
+             ('select_sides_empty_9d297de2f1e68c6e.png', 'Select Sides empty place 128x64'),
+             ('select_sides_strip_49d1a59ed6fe3db0.png', 'Select Sides colour strip 128x32 (near white, tinted)'),
+             ('preview_select_sides_strip.png', 'Select Sides: icon over its strip, four tints')]
     cell_w, cell_h = 520, 300
-    sheet = Image.new('RGBA', (cell_w * 2, cell_h * 3), (32, 48, 72, 255))
+    sheet = Image.new('RGBA', (cell_w * 2, cell_h * 4), (32, 48, 72, 255))
     d = ImageDraw.Draw(sheet)
     for i, (name, label) in enumerate(items):
         im = Image.open(os.path.join(OUT, name))
@@ -199,15 +210,27 @@ def main():
         reports.append(rep)
         anchor_out[fname] = anchors(rep)
 
-    # Select Sides icon: no callouts point at it, so it follows Street12-NX's own rule (box (5, 5, 124, 87), zoom
-    # 0.88, top-aligned), which keeps its on-screen size; the controls' positions are reported against the old icon.
-    icon, icon_pts = box_fit(front, (256, 128), (5, 5, 124, 87), zoom=0.88, valign=0.0, pts=front_pts,
+    # Select Sides icon: no callouts point at it, so it follows Street12-NX's own rule (ICON_BOX, zoom 0.88,
+    # top-aligned), which keeps its on-screen size; the controls' positions are reported against Street12-NX's icon.
+    icon, icon_pts = box_fit(front, (256, 128), ICON_BOX, zoom=0.88, valign=0.0, pts=front_pts,
                              src=src, pre=front_m)
     icon.save(os.path.join(OUT, 'select_sides_icon_475c92245ee8ea73.png'), optimize=True)
-    err = {k: round(float(np.hypot(icon_pts[k][0] - ICON[k][0], icon_pts[k][1] - ICON[k][1])), 2) for k in ICON}
+    err = {k: round(float(np.hypot(icon_pts[k][0] - ICON[k][0], icon_pts[k][1] - ICON[k][1] - ICON_SHIFT)), 2)
+           for k in ICON}
     anchor_out['select_sides_icon_475c92245ee8ea73.png'] = {'visible_box': pf.visible_box(icon),
                                                              'controls': icon_pts, 'offset_from_street12_px': err}
     print('Select Sides icon: box', pf.visible_box(icon), 'max offset vs Street12 icon', max(err.values()))
+
+    # The player's colour strip: cut from this icon's own outline, so it meets the grips with no gap.
+    origin = (STRIP_X, STRIP_Y)
+    strip = hstrip.cut_strip(icon, (128, 32), origin, STRIP_S, STRIP_FLOOR, top=STRIP_TOP, pad=2.0)
+    strip.save(os.path.join(OUT, 'select_sides_strip_49d1a59ed6fe3db0.png'), optimize=True)
+    gap = hstrip.max_gap(icon, strip, origin, STRIP_S, STRIP_FLOOR)
+    anchor_out['select_sides_strip_49d1a59ed6fe3db0.png'] = {'visible_box': pf.visible_box(strip),
+                                                              'placement': {'origin': list(origin), 'scale': STRIP_S},
+                                                              'max_gap_texels': gap}
+    hstrip.preview(icon, strip, origin, STRIP_S, os.path.join(OUT, 'preview_select_sides_strip.png'))
+    print('Select Sides strip: box', pf.visible_box(strip), 'max gap', gap)
 
     sil = silhouette(front)
     sil.save(os.path.join(OUT, 'select_sides_empty_9d297de2f1e68c6e.png'), optimize=True)

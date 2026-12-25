@@ -64,6 +64,9 @@ If you choose label mapping:
 
 Everything else is preserved untouched: both analogue sticks (HID reports up as +Y, as XInput does), stick clicks,
 combinations, and multi-player input.
+Two opt-in exceptions, off by default (`ManagerConfig::stick`, [performance.md](performance.md)): an outer-ring
+normalisation for games whose large stick dead zone never sees full tilt from a Switch stick, and tap / flick latching for
+games that read input at 30 fps or less.
 
 **Triggers and pressure-sensitive buttons.** Every Switch button, ZL and ZR included, is digital. nxci exposes button
 bits only, so the game glue must feed any analogue field the original reads as fully pressed (0xFF, or the format's

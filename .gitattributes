@@ -1,0 +1,39 @@
+# Line endings are fixed here, whatever core.autocrlf says, so a checkout is byte-identical on every machine and
+# dist/make_packages.py gives the same zip hashes everywhere (it packs the files as they are on disk).
+* text=auto eol=lf
+
+# Text: LF.
+*.h text eol=lf
+*.hpp text eol=lf
+*.c text eol=lf
+*.cpp text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.svg text eol=lf
+*.xml text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sha256 text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+Makefile text eol=lf
+LICENSE text eol=lf
+
+# cmd.exe batch files: CRLF (cmd mis-parses labels in LF files). Still the same bytes on every machine.
+*.bat text eol=crlf
+
+# Binary: never converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.dds binary
+*.ttf binary
+*.otf binary
+*.zip binary
+*.nro binary
+*.nacp binary
+*.elf binary

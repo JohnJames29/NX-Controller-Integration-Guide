@@ -36,6 +36,8 @@ README.md, docs/integration-checklist.md, docs/getting-started.md, then the doc 
    backend, ControllerManager) + game glue in the port. Never put game-specific code in include/ or switch/.
 2. Input each frame: ControllerManager::Update() once at the frame boundary, on the input thread; serve every game
    read from that cache. Gameplay uses its 9 separate sources (Handheld + No1..No8); never padInitializeDefault().
+   ManagerConfig::stick is OFF by default; turn on outer_ring_pct only for a large original stick dead zone, and
+   latch_taps / latch_flicks_* only for input read at 30 fps or less with quick taps or flicks (docs/performance.md).
 3. Two tables via ContextMapper: menus (main, settings, pause, confirmations, first launch, footers) put confirm on
    Switch A and cancel on Switch B (ByXboxLetter() or ConfirmCancelOnAB()); gameplay keeps ORIGINAL physical
    positions (Positional(): Xbox A bottom -> Switch B bottom). Document any deviation in the manifest's
@@ -62,7 +64,8 @@ README.md, docs/integration-checklist.md, docs/getting-started.md, then the doc 
    Xbox White / Black are nxci::kXboxWhite / kXboxBlack (the L / R roles). Write the consequences into the port notes.
 10. Art: measure the visible alpha box, not the canvas (tools/prompt_fit.py); fit controller pictures uniformly, never
     stretch (tools/diagram_fit.py, tools/photo_fit.py); re-route callouts with leaders and context variants; fit each
-    _sm / _big / _lit variant separately. Read each texture's real format before encoding a replacement.
+    _sm / _big / _lit variant separately; replace companion quads (a player-colour strip under the icon) cut from the
+    new controller's outline (tools/highlight_strip.py). Read each texture's real format before encoding a replacement.
 11. Licensing: only redistributable art in public builds (assets/templates CC BY 4.0, assets/kenney CC0, the Evan-Amos
     public-domain views with the trademark caveat). Never use assets/controllers/street12/ or candidates/gemini-*
     publicly. Do not copy GPL-3.0 code from Street12-NX app/ or tools/; reimplement behaviour.

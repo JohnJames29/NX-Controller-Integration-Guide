@@ -2,7 +2,8 @@
 
 The sources inspected are the original and **Ultimate** Street12-NX repositories at v0.91.0 Beta (Ultimate head
 `d3c02089`), and the v0.90.0/v0.91.0 release and installer bundles (their textures are byte-identical). This is a
-static recompilation of the Xbox 360 game on the ReXGlue SDK, with deko3d rendering.
+static recompilation of the Xbox 360 game on the ReXGlue SDK, with deko3d rendering. The controller changes up to
+v1.0.0 (Ultimate `33d4b46a`, 2026-12-25) are summarised at the end; the rest of this page describes v0.91.0.
 
 ## Controller stack
 
@@ -53,3 +54,38 @@ These are documented in [../docs/instructional-loading-screens.md](../docs/instr
 ## Weaknesses
 
 See [implementation-review.md](implementation-review.md#street12-nx).
+
+## v1.0.0 (2026-12-25): controller changes
+
+Inspected in STREET12-NX-ultimate at `33d4b46a` (v1.0.0, 24 commits after `d3c02089`). The v1.0.0 notes name `a2439bd9`
+as the code the maintainer confirmed on the Switch OLED (stable 60 fps, stock clocks); v1.0.0 changes only name,
+version and logging. Evidence levels below are the project's own; nxci has not re-tested any of it.
+
+* **Select Sides strip (`768127a7`).** Each player is drawn as two quads: the controller icon (`475c92245ee8ea73`) and a
+  colour strip under it (`49d1a59ed6fe3db0`, 128×32, tinted per player; only its alpha shows). The strip was cut to the
+  Xbox 360 pad's belly, so under the Pro Controller it left a gap. The strip's texture is now replaced too, cut from
+  the Pro Controller's outline, and the icon has its original size again, 9 rows lower (box (5, 14, 124, 96), zoom
+  0.88). The maintainer confirmed Select Sides on the OLED (H, for Street12-NX). Guide rule:
+  [texture-replacement.md](../docs/texture-replacement.md) "Replace the companion quads too"; tool:
+  `tools/highlight_strip.py`; measured placement: `examples/controller-diagram/street12_targets.json`.
+* **L+R+ZR removed (`288796ed`).** No button combination opens the applet any more; Select Sides is the only trigger.
+  The automatic applet after every pad disconnects is still there (`EnumerateDevices`, docked or tabletop, 3 s after
+  start, at most once per 5 s), and still does not pause the match first.
+* **L+R+ZL GPU lap off by default** (`input_lr_zl_ab_lap = false`, port 715). The code is still in the driver behind
+  the setting; the developer windows on L+R + D-pad are off too (`input_lr_dpad_menus = false`).
+* **Right-stick skill moves (`f383e8e7`, BSD-3 SDK layer: `sdk/include/rex/input/switch/switch_stick_math.h`).** The
+  OLED logs showed 0 right-stick flicks latched in 9 minutes. Two causes:
+  * the game's own dead zone (8689 of 32767, 26.5 %, then a quadratic rescale) crushed the Switch sticks' circular
+    rim, which Street12-NX measured at about 80–90 % of full scale;
+  * the driver polled HID on every guest call, including `EnumerateDevices`, `SetDeviceVibration` and `GetKeystroke`,
+    and those calls cleared the latch before the game's real read saw it.
+
+  The fix: a purely radial outer-ring normalisation (`input_stick_outer_ring_pct = 88` in Street12-NX's Switch
+  defaults; the angle is unchanged), and a `RightStickFlickTracker` (peak ≥ 55 % of full tilt, latched only from
+  near neutral ≤ 30 %, substituted when the stick is back near neutral or the peak is ≥ 1.2× the current radius;
+  only the game's `GetDeviceState` consumes it). Not used for sideways single Joy-Cons. Evidence: PC unit test (A),
+  Ryujinx (E), and **hardware (H): the maintainer tested v1.0.0's right-stick skill moves on their own Switch OLED and
+  reported the fix working (2026-12-25)**. Not recorded: firmware version, controller type, docked or handheld.
+  nxci's optional `StickOptions` (docs/performance.md) follow the same design, written independently; that H result
+  is Street12-NX's, not nxci's.
+* **Disconnect grace** still reports the last state during the 1000 ms grace (S5).

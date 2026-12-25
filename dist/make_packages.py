@@ -253,6 +253,8 @@ def main():
     global DIST
     if len(sys.argv) == 3 and sys.argv[1] == '--out':  # build elsewhere, e.g. to check without replacing dist/
         DIST = os.path.abspath(sys.argv[2])
+    elif len(sys.argv) != 1:  # anything else (--help, a typo) must not rebuild dist/
+        sys.exit('usage: python dist/make_packages.py [--out DIR]  (no arguments: rebuild the zips in dist/)')
     priv, pub, masters = private_files(), public_files(), master_files()
     for label, files in (('public', pub), ('photo-masters', masters)):
         bad, hits = audit_public(files)

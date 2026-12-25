@@ -66,7 +66,18 @@
    5,
    116,
    77
-  ]
+  ],
+  "placement_rule_v1_0_0": {"box": [5, 14, 124, 96], "zoom": 0.88, "valign": 0.0,
+   "note": "Street12-NX v1.0.0 (768127a7): same size as v0.91, 9 rows lower, so the belly sits on the colour strip quad's top row"},
+  "street12_visible_box_v1_0_0": [12, 14, 116, 86]
+ },
+ "49d1a59ed6fe3db0": {
+  "size": [128, 32],
+  "screen": "Select Sides player colour strip: a second quad under each icon, tinted per player at the draw (only its alpha shows); replaced from Street12-NX v1.0.0 (768127a7)",
+  "placement_on_icon": {"origin": [22.1, 63.5], "scale": 0.985, "floor_row": 82.0, "ignore_above_row": 56.0,
+   "note": "strip texel (u, v) lies at icon texel (origin + scale * (u, v)), measured on 1280x720 screenshots; tools/highlight_strip.py"},
+  "colour": 235,
+  "street12_visible_box": [3, 0, 83, 19]
  },
  "9d297de2f1e68c6e": {
   "size": [128, 64],
@@ -86,7 +97,8 @@
    0,
    128,
    57
-  ]
+  ],
+  "placement_rule_v1_0_0": {"box": [0, 7, 92, 71], "zoom": 0.88, "valign": 0.0}
  },
  "leaders": {
   "manual": [

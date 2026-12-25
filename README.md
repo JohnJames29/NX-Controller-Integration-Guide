@@ -80,13 +80,13 @@ while (appletMainLoop()) {
 ## Repository layout
 
 ```text
-include/nxci/        platform-independent headers (buttons, pairing, player slots, input/prompt mapping, Joy-Con, settings)
+include/nxci/        platform-independent headers (buttons, pairing, player slots, input/prompt mapping, Joy-Con, settings, optional stick range and latching)
 switch/              libnx backend: nxci_switch/controller_manager.h + controller_manager.cpp
 examples/            pairing integration, controller-manager test NRO, input mapping + manifest export,
                      prompt selection, controller settings, instructional-screen manifest, diagram fit spec
 tools/               prompt_fit.py, diagram_fit.py, check_controls.py, make_assets.py, nxci_dds.py, cutout_white.py, photo_fit.py,
                      clean_alpha.py, validate_controller_assets.py, dxt5.py,
-                     image_similarity.py
+                     image_similarity.py, highlight_strip.py
 assets/kenney/       Kenney Input Prompts: Nintendo Switch set (CC0)
 assets/templates/    original controller diagram, loading-screen and prompt-selection templates (SVG + PNG)
 assets/previews/     figures used by the docs
@@ -99,9 +99,9 @@ tests/               host C++ tests (tests/host) and Python tool tests (tests/to
 
 ## What has been verified
 
-* **Source inspection**: WOTW-NX v0.94.1, Street12-NX (original and Ultimate, v0.91.0) and Barnyard-NX v0.92.0 (public source archive, commit `8d6a7b4`).
+* **Source inspection**: WOTW-NX v0.94.1, Street12-NX (original and Ultimate, v0.91.0; the controller changes up to v1.0.0 `33d4b46a`) and Barnyard-NX v0.92.0 (public source archive, commit `8d6a7b4`).
 * **Against libnx 4.12.0 headers and `hid_la.c`**: every libnx call. The backend and the test NRO compile and link with devkitA64 16.1 and `-Wall -Wextra`.
-* **PC tests**: 3,260 host assertions with g++ 15.2 `-Wall -Wextra -Werror` (2026-12-22 audit; the 0.2.0-draft baseline of 3,251 passed under MSVC `/W4 /WX`, which the audit did not re-run), 40 Python tool tests (including asset-validation tests that run when the private candidate assets are present), and the example manifest checked against tables generated from C++. The audited backend and test NRO also rebuild cleanly with devkitA64 16.1.
+* **PC tests**: 3,286 host assertions with g++ 15.2 `-Wall -Wextra -Werror` (2026-12-25; the 0.2.0-draft baseline of 3,251 passed under MSVC `/W4 /WX`, which the audit did not re-run), 43 Python tool tests (including asset-validation tests that run when the private candidate assets are present), and the example manifest checked against tables generated from C++. The audited backend and test NRO also rebuild cleanly with devkitA64 16.1.
 * **Controller assets**: the preferred realistic candidates (Gemini, public-domain references only) pass `tools/validate_controller_assets.py` (transparency, orientation, texture sizes, DXT5 format and decode quality), and every Street12-NX callout lands on its control. See [`assets/controllers/README.md`](assets/controllers/README.md).
 * **Not verified**: anything on Switch hardware or in an emulator. This is listed item by item in [`references/hardware-validation-items.md`](references/hardware-validation-items.md).
 

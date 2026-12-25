@@ -1,4 +1,19 @@
 # Changelog
+## Unreleased (2026-12-25): Street12-NX v1.0.0 lessons, optional stick range and latching
+Street12-NX reached v1.0.0 (Ultimate `33d4b46a`). Its controller changes were inspected (S) and folded in. The
+maintainer tested Street12-NX's right-stick fix on a Switch OLED (H for Street12-NX). Still 0.2.1-draft: nxci itself is
+**not hardware-validated**; its new code has PC tests and a devkitA64 build only (A).
+
+* **Optional stick range and tap / flick latching** (maintainer decision 2026-12-25), **off by default**: `include/nxci/stick.h` (`StickOptions`, `NormalizeOuterRing`, `FlickLatch`, `InputLatch`) and `ManagerConfig::stick`. With a latch on, `Update()` also reads each connected source's HID sample ring (`hidGetNpadStates*`, up to 16 samples, same style choice as libnx `padUpdate()`, oriented like the live state), primes it after every reset (start-up, reconnect, controller applet) and folds taps and flicks made between frames into one frame. No heap, no RTTI or exceptions, C++17. A default config behaves as before. 26 host assertions added (3,286 in total); see `docs/performance.md` and hardware items 25 and 28.
+* **`.gitattributes`:** LF for text, code, docs and scripts, CRLF for `.bat`, binary assets untouched, whatever `core.autocrlf` says, so package hashes are reproducible. The index already held LF, so only working copies changed.
+* **`dist/make_packages.py`:** refuses every argument except `--out DIR` (a stray `--help` used to rebuild the zips in `dist/`).
+
+* **Companion quads:** new rule in `docs/texture-replacement.md`. A controller icon drawn with a second quad (a player-colour strip, shadow or glow) cut to the original pad needs that quad replaced too, cut from the new controller's outline. Street12-NX's Select Sides strip left a gap under the Pro Controller until v1.0.0 replaced `49d1a59ed6fe3db0` as well, and restored the icon's size 9 rows lower.
+* **`tools/highlight_strip.py`** (new, BSD-3): cuts such a strip from any replacement icon (the space between the grips under the belly, grown 2 texels, near white), reports the largest gap left, and draws a four-tint preview. On Street12-NX's own v1.0.0 icon it reproduces Street12-NX's strip within 18 of 4,096 texels at the alpha threshold, with gap 0. Three tests added (43 tool tests).
+* **Select Sides candidates** (`make_street12_candidate_views.py`): the icon and empty place follow Street12-NX v1.0.0's placement, and the new `select_sides_strip_49d1a59ed6fe3db0.png` (gap 0) and `preview_select_sides_strip.png` are generated. `street12_targets.json` keeps the v0.91 rules (the private Gemini scripts use them) and adds `placement_rule_v1_0_0` and the strip's measured placement. `validate_controller_assets.py` knows the strip's size.
+* **References:** `references/Street12-NX.md` gains a v1.0.0 section; `implementation-review.md` records S1 fixed, S2 off by default, S4 and S5 still present, and the right-stick flick fix; hardware item 13 notes Street12-NX's status, and item 27 (icon and strip flush) is new.
+* **Latching evidence:** `docs/performance.md` records Street12-NX's OLED skill-move failure (0 right-stick flicks latched in 9 minutes), its two causes, and the maintainer's OLED test of the fix.
+
 ## 0.2.1-draft (2026-12-23): audit fixes
 Fixes from a line-by-line audit of 0.2.0-draft (2026-12-22), packaged as 0.2.1-draft by the maintainer's decision so
 the fixed build is not confused with the frozen 0.2.0-draft zips, which stay in `dist/` for rollback. Still **not

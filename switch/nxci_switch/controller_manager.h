@@ -4,6 +4,7 @@
 // Threading: call everything from ONE thread (the game's input/main thread). ShowPairingApplet() blocks until the
 // system applet closes; call it between frames, never while holding a lock the render or audio threads need.
 // Cost per Update(): 9 padUpdate() calls (shared-memory reads, no IPC), no allocation, no logging unless state changes.
+// With a latch enabled (ManagerConfig::stick, off by default): one more shared-memory ring read per connected source.
 #pragma once
 
 #include <array>
@@ -13,6 +14,7 @@
 #include <nxci/joycon.h>
 #include <nxci/pairing.h>
 #include <nxci/player_slots.h>
+#include <nxci/stick.h>
 
 namespace nxci::nx {
 
@@ -23,6 +25,9 @@ struct ManagerConfig {
   uint64_t sideways_sl_as = kSwZL;     // what SL / SR mean on a sideways Joy-Con (game-specific)
   uint64_t sideways_sr_as = kSwZR;
   bool use_system_applet_variant = true;  // hidLaShowControllerSupportForSystem(..., false), as WOTW-NX/Street12-NX
+  // Optional, OFF by default: stick-range normalisation and tap / flick latching (nxci/stick.h, docs/performance.md).
+  // Enable only for a game that needs it: a large original dead zone, or input read at 30 fps with quick taps or flicks.
+  StickOptions stick{};
   void (*log)(const char* line) = nullptr;  // state changes only; null = silent
 };
 
@@ -30,7 +35,7 @@ struct PlayerInput {
   bool present = false;      // a controller is feeding this player now
   int8_t source = kNoSource; // 0 = Handheld, 1..8 = No1..No8
   uint32_t style = 0;        // HidNpadStyleTag bits of that source
-  uint64_t held = 0;         // physical Switch buttons (after sideways orientation and the neutral gate)
+  uint64_t held = 0;         // physical Switch buttons (after sideways orientation, any latch, and the neutral gate)
   uint64_t pressed = 0;      // newly held this Update(); always 0 on the frame Events() reports kEvConnected
   Stick left, right;
 };
@@ -82,6 +87,8 @@ class ControllerManager {
   std::array<PlayerInput, kMaxPlayers> players_{};
   std::array<uint8_t, kMaxPlayers> events_{};
   std::array<NeutralGate, kMaxPlayers> gates_{};
+  std::array<SidewaysResult, kSourceCount> current_{};  // each source this frame, oriented (and latched if enabled)
+  std::array<InputLatch, kSourceCount> latches_{};
   struct PadStorage;          // holds libnx PadState (kept out of this header)
   PadStorage* pads_ = nullptr;
 };

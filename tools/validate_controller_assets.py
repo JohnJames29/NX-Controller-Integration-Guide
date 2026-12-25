@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from clean_alpha import components  # noqa: E402
 
 TEXTURE_SIZES = {'c5c5aa5b2918104c': (512, 256), '91c12ac7ab9c27f8': (512, 256), '475c92245ee8ea73': (256, 128),
-                 '9d297de2f1e68c6e': (128, 64)}
+                 '9d297de2f1e68c6e': (128, 64), '49d1a59ed6fe3db0': (128, 32)}
 MIN_PSNR = 32.0  # DXT5 decode quality floor for visible colour
 ORIENTATION = [('A', 'Y', 'x', '>'), ('X', 'B', 'y', '<'), ('LS', 'RS', 'x', '<'), ('Minus', 'Plus', 'x', '<'),
                ('ZL', 'ZR', 'x', '<'), ('L', 'R', 'x', '<'), ('Dpad', 'RS', 'x', '<'), ('X', 'A', 'y', '<'),

@@ -40,6 +40,33 @@ static SidewaysResult ReadOriented(PadState& pad, int source, uint32_t style, co
                         Stick{l.x, l.y}, Stick{r.x, r.y}, cfg.sideways_sl_as, cfg.sideways_sr_as);
 }
 
+// Optional latching (cfg.stick): the source's HID sample ring, read with the same style choice as libnx padUpdate()
+// (Handheld for the handheld source; SystemExt, FullKey, JoyDual, JoyLeft, JoyRight for No1..No8), each sample
+// turned like ReadOriented, then folded by the platform-independent InputLatch. Ring entries come newest first.
+static void ObserveRing(InputLatch& latch, int source, uint32_t style, const ManagerConfig& cfg) {
+  constexpr size_t kRing = 16;
+  HidNpadCommonState st[kRing];
+  const HidNpadIdType id = kIds[source];
+  size_t n = 0;
+  if (source == 0) n = hidGetNpadStatesHandheld(id, st, kRing);
+  else if (style & HidNpadStyleTag_NpadSystemExt) n = hidGetNpadStatesSystemExt(id, st, kRing);
+  else if (style & HidNpadStyleTag_NpadFullKey) n = hidGetNpadStatesFullKey(id, st, kRing);
+  else if (style & HidNpadStyleTag_NpadJoyDual) n = hidGetNpadStatesJoyDual(id, st, kRing);
+  else if (style & HidNpadStyleTag_NpadJoyLeft) n = hidGetNpadStatesJoyLeft(id, st, kRing);
+  else if (style & HidNpadStyleTag_NpadJoyRight) n = hidGetNpadStatesJoyRight(id, st, kRing);
+  const SingleJoyCon which = source == 0 ? SingleJoyCon::kNone : ClassifySingleJoyCon(style);
+  RingSample rs[kRing];
+  size_t m = 0;
+  for (size_t i = 0; i < n && i < kRing; ++i) {
+    if (!(st[i].attributes & HidNpadAttribute_IsConnected)) continue;
+    const SidewaysResult o =
+        OrientSideways(which, st[i].buttons, Stick{st[i].analog_stick_l.x, st[i].analog_stick_l.y},
+                       Stick{st[i].analog_stick_r.x, st[i].analog_stick_r.y}, cfg.sideways_sl_as, cfg.sideways_sr_as);
+    rs[m++] = RingSample{st[i].sampling_number, o.buttons, o.left, o.right};
+  }
+  latch.ObserveRing(rs, m, cfg.stick);
+}
+
 uint32_t ControllerManager::NowMs() const {
   return static_cast<uint32_t>(armTicksToNs(armGetSystemTick()) / 1000000ull);
 }
@@ -58,6 +85,10 @@ bool ControllerManager::Init(const ManagerConfig& cfg) {
   if (initialized_) return true;
   cfg_ = cfg;
   cfg_.max_players = cfg.max_players < 1 ? 1 : cfg.max_players > kMaxPlayers ? kMaxPlayers : cfg.max_players;
+  auto clamp_pct = [](int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; };
+  cfg_.stick.flick_far_pct = clamp_pct(cfg.stick.flick_far_pct, 10, 100);
+  cfg_.stick.flick_near_pct = clamp_pct(cfg.stick.flick_near_pct, 0, cfg_.stick.flick_far_pct - 5);
+  for (InputLatch& l : latches_) l.Reset();
   // hid is reference counted in libnx; taking a reference protects ports whose __appInit was replaced.
   const Result rc = hidInitialize();
   if (R_FAILED(rc)) {
@@ -111,6 +142,21 @@ void ControllerManager::Update() {
   if (sig != signature_) Log("[nxci] controllers changed (signature %016llx)", (unsigned long long)sig);
   signature_ = sig;
 
+  // Each source as the player holds it. With cfg_.stick (off by default): range-normalised, and taps / flicks made
+  // between two Update()s recovered from the HID ring. A gone source drops its latch, so nothing stale comes back.
+  const bool stick_opts = cfg_.stick.Any();
+  for (int s = 0; s < kSourceCount; ++s) {
+    if (!sources_[s].connected) {
+      current_[s] = SidewaysResult{};
+      if (stick_opts) latches_[s].Reset();
+      continue;
+    }
+    current_[s] = ReadOriented(pads_->pad[s], s, sources_[s].style, cfg_);
+    if (!stick_opts) continue;
+    if (cfg_.stick.AnyLatch()) ObserveRing(latches_[s], s, sources_[s].style, cfg_);
+    latches_[s].Resolve(current_[s].buttons, current_[s].left, current_[s].right, cfg_.stick);
+  }
+
   slots_.Update(mode_, sources_, now, events_);
   for (int p = 0; p < cfg_.max_players; ++p) {
     const PlayerSlot& slot = slots_.Player(p);
@@ -126,7 +172,7 @@ void ControllerManager::Update() {
       continue;
     }
     in.style = sources_[slot.source].style;
-    const SidewaysResult o = ReadOriented(pads_->pad[slot.source], slot.source, in.style, cfg_);
+    const SidewaysResult& o = current_[slot.source];
     in.held = o.buttons;
     in.left = o.left;
     in.right = o.right;
@@ -174,7 +220,9 @@ PairingOutcome ControllerManager::ShowPairingApplet(const PairingRequest& req) {
   Log("[nxci] controller applet: %s rc=0x%08X players=%d selected=%u",
       out.result == PairingResult::kConfirmed ? "confirmed" : out.result == PairingResult::kCancelled ? "cancelled" : "FAILED",
       rc, info.player_count, info.selected_id);
-  // Re-read every pad, then hide the press that closed the applet (and anything else still held).
+  // Re-read every pad, then hide the press that closed the applet (and anything else still held). The latches start
+  // again first: the ring holds the presses made inside the applet, and none of them may reach the game as a tap.
+  for (InputLatch& l : latches_) l.Reset();
   Update();
   const uint32_t now = NowMs();
   for (int p = 0; p < cfg_.max_players; ++p) {
