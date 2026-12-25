@@ -9,7 +9,8 @@ Outputs
   assets/templates/controller_diagram_switch.anchors.json  every control's centre, for tools/diagram_fit.py
   assets/templates/loading_screen_template.svg / .png   a 1280x720 controls card layout with callouts
   assets/templates/prompt_selection_template.svg / .png a 1280x720 first-launch prompt-style screen
-  assets/previews/*.png                                  figures used by the docs
+  assets/previews/*.png                                  figures used by the docs (except loading_screen_example.png,
+                                                         from examples/controller-diagram/make_photo_loading_card.py)
 Every drawing is generated from the geometry below; the SVG and PNG come from the same numbers.
 """
 import json
@@ -426,8 +427,8 @@ def main():
     os.makedirs(TEMPL, exist_ok=True)
     os.makedirs(PREV, exist_ok=True)
     shapes = controller_template()
-    loading = loading_template(shapes)
-    loading.convert('RGB').save(os.path.join(PREV, 'loading_screen_example.png'))
+    loading_template(shapes)  # assets/previews/loading_screen_example.png is the photographic card instead
+    # (examples/controller-diagram/make_photo_loading_card.py)
     prompt_selection_template().convert('RGB').save(os.path.join(PREV, 'prompt_selection_example.png'))
     preview_sizing()
     preview_styles()

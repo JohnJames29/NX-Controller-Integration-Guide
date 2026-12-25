@@ -2,7 +2,7 @@
 
 Status: **draft**. Last reviewed 2026-12-14.
 
-This folder holds five kinds of controller illustration:
+This folder holds six kinds of controller illustration:
 
 | Folder | Contents | Redistribution |
 |---|---|---|
@@ -10,6 +10,7 @@ This folder holds five kinds of controller illustration:
 | `candidates/commons-evan-amos/`, `candidates/generated/` | Openly licensed photographs of the genuine Pro Controller found in the 2026-12-14 search, their cutouts, and the **generated Street12-NX screen views** built from them (see "Openly licensed replacement candidates" and "Generated Street12-NX screen views" below) | The photographer's copyright is waived (public domain). The Nintendo trademarks shown are not licensed. **Public Candidate content:** shipped in the Public Candidate package with that caveat; publication waits for the maintainer's approval of the package. Files marked `_PRIVATE` are excluded. The eight full-resolution photos and masters ship separately, in the Photo-Masters release asset (and the Private package), never in git ([`docs/asset-distribution.md`](../../docs/asset-distribution.md)). |
 | `candidates/gemini-generated/`, `gemini-cleaned/`, `gemini-textures/`, `gemini-templates/` | The maintainer's first Gemini set (View1–View4) and everything made from it ("Gemini-generated controller images, first set" below) | **Restricted pending a rights review:** View3 and View4 closely reproduce Nintendo's product photographs. Kept out of git. |
 | `candidates/gemini-public-domain-reference/`, `gemini-pd-cleaned/`, `gemini-pd-textures/`, `gemini-pd-templates/` | **PREFERRED realistic candidates:** the maintainer's second Gemini set, generated from Evan-Amos's public-domain photos only (shoulder-facing View1, front View2), with cleaned masters, the six Street12-NX textures (PNG, DDS, DXT5), templates and examples ("Gemini images from public-domain references only" below) | **Pending the maintainer's final rights approval.** Kept out of git. |
+| `pro-controller-angled/` | **Approved 2026-12-25:** the angled Gemini view made from Evan-Amos's public-domain photos (View1 of the preferred set, halved), with its control anchors. Used by the README's Basic Offence card | **Public Candidate.** CC0 for whatever rights the maintainer holds; Nintendo logo and wordmark painted out, design not licensed (see below) |
 | `../templates/` | Original vector controller diagrams made for this guide | Free to redistribute (see `../../CREDITS.md`) |
 
 **Maintainer decision (2026-12-14):**
@@ -21,6 +22,16 @@ This folder holds five kinds of controller illustration:
 * Do not use any candidate in place of the existing images without the maintainer's approval.
 
 Public ports should use the original templates in `../templates/` or Kenney's CC0 `controller_switch_pro` icon (`../kenney/`). Use the Street12-NX photographs only in private builds. Use them publicly only if you obtain permission, as described below.
+
+**Maintainer decision (2026-12-25):** the angled view of the preferred Gemini set (`View1`, generated from
+Evan-Amos's public-domain photographs only) is cleared for the guide and the Public Candidate, as
+`pro-controller-angled/pro_controller_angled.png` (2336×1752 master halved to 1168×876, with the Nintendo Switch logo
+and wordmark painted out so the picture carries no Nintendo mark). It replaces the vector
+drawing on the README's Basic Offence card, which now calls out every gameplay button (Home and Capture are system
+buttons). The front view (`View2`) is **not** cleared: it stays private, flagged for its similarity to Nintendo's front
+photo. The rest of the Gemini sets stay git-ignored. Rebuild with
+`python examples/controller-diagram/make_photo_loading_card.py` (`--publish` re-derives the picture from the private
+master). The logo-free vector card stays in `../templates/loading_screen_template.*`.
 
 ---
 

@@ -22,7 +22,7 @@ and art direction:
 * On first launch, the player picks **Nintendo Switch prompts** (Kenney, CC0) or **original-style prompts**. The choice only changes the art; the controls stay the same.
 * Controller diagrams, controller settings pages and **instructional loading screens** are converted without stretching art or breaking callouts.
 
-![Loading-screen template](assets/previews/loading_screen_example.png)
+![Basic Offence loading card: every gameplay button called out on a Pro Controller picture](assets/previews/loading_screen_example.png)
 
 ## Quick start
 
@@ -101,7 +101,7 @@ tests/               host C++ tests (tests/host) and Python tool tests (tests/to
 
 * **Source inspection**: WOTW-NX v0.94.1, Street12-NX (original and Ultimate, v0.91.0; the controller changes up to v1.0.0 `33d4b46a`) and Barnyard-NX v0.92.0 (public source archive, commit `8d6a7b4`).
 * **Against libnx 4.12.0 headers and `hid_la.c`**: every libnx call. The backend and the test NRO compile and link with devkitA64 16.1 and `-Wall -Wextra`.
-* **PC tests**: 3,286 host assertions with g++ 15.2 `-Wall -Wextra -Werror` (2026-12-25; the 0.2.0-draft baseline of 3,251 passed under MSVC `/W4 /WX`, which the audit did not re-run), 43 Python tool tests (including asset-validation tests that run when the private candidate assets are present), and the example manifest checked against tables generated from C++. The audited backend and test NRO also rebuild cleanly with devkitA64 16.1.
+* **PC tests**: 3,286 host assertions with g++ 15.2 `-Wall -Wextra -Werror` (2026-12-25; the 0.2.0-draft baseline of 3,251 passed under MSVC `/W4 /WX`, which the audit did not re-run), 45 Python tool tests (including asset-validation tests that run when the private candidate assets are present), and the example manifest checked against tables generated from C++. The audited backend and test NRO also rebuild cleanly with devkitA64 16.1.
 * **Controller assets**: the preferred realistic candidates (Gemini, public-domain references only) pass `tools/validate_controller_assets.py` (transparency, orientation, texture sizes, DXT5 format and decode quality), and every Street12-NX callout lands on its control. See [`assets/controllers/README.md`](assets/controllers/README.md).
 * **Not verified**: anything on Switch hardware or in an emulator. This is listed item by item in [`references/hardware-validation-items.md`](references/hardware-validation-items.md).
 
@@ -116,9 +116,10 @@ Nintendo. This project is not affiliated with or endorsed by Nintendo. See [CRED
 **Controller pictures.** Two kinds are redistributable today:
 
 * the original vector diagram and templates in `assets/templates/` (CC BY 4.0, logo-free);
+* the angled Pro Controller view on the Basic Offence card, `assets/controllers/pro-controller-angled/` (generated with Gemini from Evan-Amos's public-domain photographs only, Nintendo logo and wordmark painted out; approved 2026-12-25, CC0 for the maintainer's rights);
 * Evan-Amos's public-domain photographs and the views made from them, in `assets/controllers/candidates/commons-evan-amos/` and `generated/` (photographer's copyright waived). They show Nintendo's logo and wordmark, which the public-domain dedication does not license; see [`docs/licensing.md`](docs/licensing.md).
 
 Everything else stays private: the Street12-NX photos (`street12/`, restricted Nintendo photography) and every
-Gemini-generated set (`candidates/gemini-*`, including the preferred `gemini-pd-*` realistic candidates), pending a
+Gemini-generated set (`candidates/gemini-*`, including the preferred `gemini-pd-*` realistic candidates, apart from the approved View1 copy), pending a
 rights review. AI generation does not by itself grant redistribution rights; see `assets/controllers/README.md` for
 provenance and the open questions.

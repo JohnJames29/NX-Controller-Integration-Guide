@@ -11,6 +11,7 @@ Status: draft. This is not legal advice. Have a qualified person review it befor
 | `AI-PROMPT.md` | **CC0 1.0** | Pasted into AI assistants and adapted per port; no attribution friction |
 | `assets/kenney/` | **CC0** (Kenney) | Kenney's `License.txt` is included |
 | `assets/controllers/candidates/commons-evan-amos/`, `generated/` | **Public domain** (`{{PD-self}}`, Evan-Amos) | Photographer's copyright waived; the Nintendo logo and wordmark shown are not licensed. In the Public Candidate. |
+| `assets/controllers/pro-controller-angled/` | **CC0 1.0** (maintainer's rights, if any) | Approved Gemini View1, from public-domain photos only; Nintendo logo and wordmark painted out, design still Nintendo's |
 | `assets/controllers/candidates/gemini-*` | **None yet. Private** | Unapproved, pending a rights review; never in a public package |
 | `assets/controllers/street12/` | **None. Restricted** | Nintendo product photography; see below |
 
@@ -77,7 +78,7 @@ Include this, or an equivalent, wherever a controller picture or the Nintendo na
 Preferred realistic candidates (`assets/controllers/candidates/gemini-pd-*`):
 
 * they were generated with Google Gemini from Evan-Amos's public-domain photographs only;
-* they are pending the maintainer's rights approval;
+* they are pending the maintainer's rights approval, except View1, approved on 2026-12-25 and published as `assets/controllers/pro-controller-angled/pro_controller_angled.png` (the README's Basic Offence card);
 * similarity measurements against Nintendo's photographs are recorded in `assets/controllers/README.md`. They are not a legal test, and the front view (View2) is flagged for review;
 * AI generation does not by itself guarantee redistribution rights.
 

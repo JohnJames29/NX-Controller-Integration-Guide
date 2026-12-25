@@ -1,0 +1,283 @@
+[
+ {
+  "label": "Street Ball Control",
+  "control": "ZL",
+  "side": "left",
+  "glyph": "switch_button_zl",
+  "marker": [
+   350,
+   240
+  ],
+  "path": [
+   [
+    350,
+    240
+   ],
+   [
+    474.4,
+    280.5
+   ]
+  ],
+  "crosses": []
+ },
+ {
+  "label": "Call for Pass",
+  "control": "L",
+  "side": "left",
+  "glyph": "switch_button_l",
+  "marker": [
+   350,
+   320
+  ],
+  "path": [
+   [
+    350,
+    320
+   ],
+   [
+    474.9,
+    305.2
+   ]
+  ],
+  "crosses": []
+ },
+ {
+  "label": "Change Camera",
+  "control": "Minus",
+  "side": "left",
+  "glyph": "switch_button_minus",
+  "marker": [
+   350,
+   366
+  ],
+  "path": [
+   [
+    350,
+    366
+   ],
+   [
+    556.7,
+    380.4
+   ]
+  ],
+  "crosses": []
+ },
+ {
+  "label": "Move Player",
+  "control": "LS",
+  "side": "left",
+  "glyph": "switch_stick_l",
+  "marker": [
+   350,
+   430
+  ],
+  "path": [
+   [
+    350,
+    430
+   ],
+   [
+    445.2,
+    429.3
+   ]
+  ],
+  "crosses": []
+ },
+ {
+  "label": "Tactics",
+  "control": "Dpad",
+  "side": "left",
+  "glyph": "switch_dpad_left",
+  "marker": [
+   350,
+   510
+  ],
+  "path": [
+   [
+    350,
+    510
+   ],
+   [
+    521.6,
+    483.0
+   ]
+  ],
+  "crosses": []
+ },
+ {
+  "label": "Pause",
+  "control": "Plus",
+  "side": "right",
+  "glyph": "switch_button_plus",
+  "marker": [
+   930,
+   180
+  ],
+  "path": [
+   [
+    930,
+    180
+   ],
+   [
+    708.2,
+    180
+   ],
+   [
+    708.2,
+    366.7
+   ]
+  ],
+  "crosses": []
+ },
+ {
+  "label": "Lob Pass",
+  "control": "Y",
+  "side": "right",
+  "glyph": "switch_button_y",
+  "marker": [
+   930,
+   226
+  ],
+  "path": [
+   [
+    930,
+    226
+   ],
+   [
+    743.6,
+    226
+   ],
+   [
+    743.6,
+    399.4
+   ]
+  ],
+  "crosses": []
+ },
+ {
+  "label": "Sprint",
+  "control": "ZR",
+  "side": "right",
+  "glyph": "switch_button_zr",
+  "marker": [
+   930,
+   272
+  ],
+  "path": [
+   [
+    930,
+    272
+   ],
+   [
+    806.9,
+    283.8
+   ]
+  ],
+  "crosses": []
+ },
+ {
+  "label": "Trick Modifier",
+  "control": "R",
+  "side": "right",
+  "glyph": "switch_button_r",
+  "marker": [
+   930,
+   318
+  ],
+  "path": [
+   [
+    930,
+    318
+   ],
+   [
+    804.4,
+    305.5
+   ]
+  ],
+  "crosses": []
+ },
+ {
+  "label": "Through Pass",
+  "control": "X",
+  "side": "right",
+  "glyph": "switch_button_x",
+  "marker": [
+   930,
+   364
+  ],
+  "path": [
+   [
+    930,
+    364
+   ],
+   [
+    806.6,
+    386.7
+   ]
+  ],
+  "crosses": []
+ },
+ {
+  "label": "Shoot",
+  "control": "A",
+  "side": "right",
+  "glyph": "switch_button_a",
+  "marker": [
+   930,
+   420
+  ],
+  "path": [
+   [
+    930,
+    420
+   ],
+   [
+    848.0,
+    419.3
+   ]
+  ],
+  "crosses": []
+ },
+ {
+  "label": "Pass",
+  "control": "B",
+  "side": "right",
+  "glyph": "switch_button_b",
+  "marker": [
+   930,
+   466
+  ],
+  "path": [
+   [
+    930,
+    466
+   ],
+   [
+    805.1,
+    451.9
+   ]
+  ],
+  "crosses": []
+ },
+ {
+  "label": "Skill Moves",
+  "control": "RS",
+  "side": "right",
+  "glyph": "switch_stick_r",
+  "marker": [
+   930,
+   512
+  ],
+  "path": [
+   [
+    930,
+    512
+   ],
+   [
+    745.4,
+    492.6
+   ]
+  ],
+  "crosses": []
+ }
+]

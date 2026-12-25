@@ -298,6 +298,41 @@ def pad_with_grips(size=(256, 128)):
     return im
 
 
+class PhotoLoadingCard(unittest.TestCase):
+    """The README's Basic Offence card: every gameplay button called out, no leader crossing anything."""
+
+    def test_layout(self):
+        sys.path.insert(0, os.path.join(ROOT, 'examples', 'controller-diagram'))
+        import make_photo_loading_card as card
+        pic = Image.open(card.PIC)
+        controls = json.load(open(os.path.join(card.PIC_DIR, 'anchors.json'), encoding='utf-8'))['controls']
+        m, items = card.layout(controls, pic.getchannel('A').point(lambda v: 255 if v >= 1 else 0).getbbox())
+        self.assertEqual({it['control'] for it in items},
+                         {'ZL', 'L', 'Minus', 'LS', 'Dpad', 'ZR', 'R', 'Plus', 'X', 'A', 'Y', 'B', 'RS'})
+        self.assertEqual([it['label'] for it in items if it['crosses']], [])
+        for side in ('left', 'right'):
+            rows = sorted(it['marker'][1] for it in items if it['side'] == side)
+            self.assertTrue(all(b - a >= card.ROW_GAP for a, b in zip(rows, rows[1:])), rows)
+        k = m[0][0]
+        for it in items:  # each leader stops just outside its own control's rim
+            cx, cy = controls[it['control']]
+            ex, ey = it['path'][-1]
+            gap = math.hypot(ex - (cx * k + m[0][2]), ey - (cy * k + m[1][2])) - card.RADIUS[it['control']] * k
+            self.assertAlmostEqual(gap, 3, delta=0.01, msg=it['label'])
+
+
+    def test_no_nintendo_logo(self):
+        """The logo and wordmark are painted out: no sharp edges left in their boxes (they measured 39 and 52)."""
+        from PIL import ImageFilter
+        sys.path.insert(0, os.path.join(ROOT, 'examples', 'controller-diagram'))
+        import make_photo_loading_card as card
+        lum = Image.open(card.PIC).convert('L')
+        edges = numpy.abs(numpy.asarray(lum, numpy.float32)
+                          - numpy.asarray(lum.filter(ImageFilter.GaussianBlur(4)), numpy.float32))
+        for x0, y0, x1, y1 in card.LOGO_BOXES:
+            self.assertLess(edges[y0:y1, x0:x1].max(), 20, (x0, y0, x1, y1))
+
+
 class HighlightStrip(unittest.TestCase):
     ORIGIN, SCALE, FLOOR = (20.0, 50.0), 1.0, 80.0
 

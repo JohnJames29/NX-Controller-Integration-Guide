@@ -14,6 +14,16 @@ maintainer tested Street12-NX's right-stick fix on a Switch OLED (H for Street12
 * **References:** `references/Street12-NX.md` gains a v1.0.0 section; `implementation-review.md` records S1 fixed, S2 off by default, S4 and S5 still present, and the right-stick flick fix; hardware item 13 notes Street12-NX's status, and item 27 (icon and strip flush) is new.
 * **Latching evidence:** `docs/performance.md` records Street12-NX's OLED skill-move failure (0 right-stick flicks latched in 9 minutes), its two causes, and the maintainer's OLED test of the fix.
 
+### Basic Offence card (2026-12-25)
+* The README / docs loading-card example now uses a real Pro Controller picture and calls out every gameplay button
+  (ZL, L, Minus, Left Stick, D-pad, ZR, R, Plus, X, A, Y, B, Right Stick), no leader crossing a control or another leader
+  (`examples/controller-diagram/make_photo_loading_card.py`, checked by a tool test).
+* Maintainer approval: the preferred Gemini set's angled View1 (Evan-Amos public-domain references only) is cleared for
+  the guide as `assets/controllers/pro-controller-angled/` (halved, with the Nintendo Switch logo and wordmark painted
+  out; CC0 for the maintainer's rights). View2 and every other Gemini file stay private.
+* `tools/make_assets.py` no longer writes `assets/previews/loading_screen_example.png`; the vector card stays in
+  `assets/templates/loading_screen_template.*`.
+
 ## 0.2.1-draft (2026-12-23): audit fixes
 Fixes from a line-by-line audit of 0.2.0-draft (2026-12-22), packaged as 0.2.1-draft by the maintainer's decision so
 the fixed build is not confused with the frozen 0.2.0-draft zips, which stay in `dist/` for rollback. Still **not

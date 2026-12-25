@@ -7,7 +7,13 @@ These screens show a controller illustration beside explanations of gameplay act
 skill moves). Replacing button icons is not enough. The picture, the callouts, the labels and the action text must all
 agree with the **actual gameplay mapping**.
 
-![Template](../assets/previews/loading_screen_example.png)
+![Basic Offence example card](../assets/previews/loading_screen_example.png)
+
+The example calls out **every gameplay button** (Home and Capture are system buttons). Each leader stops at its
+control's rim and crosses no other control or leader; Plus and Y, hidden behind other controls seen from the right,
+get elbow leaders along a row above the face buttons. It is built by
+`examples/controller-diagram/make_photo_loading_card.py`, which refuses a layout with a crossing or rows closer than
+46 px. The logo-free vector layout is `assets/templates/loading_screen_template.svg`.
 
 ## The method (9 steps)
 
