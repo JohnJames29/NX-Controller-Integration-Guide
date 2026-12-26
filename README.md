@@ -118,8 +118,3 @@ Nintendo. This project is not affiliated with or endorsed by Nintendo. See [CRED
 
 * the angled Pro Controller view on the Basic Offence card, `assets/controllers/pro-controller-angled/` (generated with Gemini from Evan-Amos's public-domain photographs only, Nintendo logo and wordmark painted out; approved 2026-12-25, CC0 for the maintainer's rights);
 * Evan-Amos's public-domain photographs and the views made from them, in `assets/controllers/candidates/commons-evan-amos/` and `generated/` (photographer's copyright waived). They show Nintendo's logo and wordmark, which the public-domain dedication does not license; see [`docs/licensing.md`](docs/licensing.md).
-
-Everything else stays private: the Street12-NX photos (`street12/`, restricted Nintendo photography) and every
-Gemini-generated set (`candidates/gemini-*`, including the preferred `gemini-pd-*` realistic candidates, apart from the approved View1 copy), pending a
-rights review. AI generation does not by itself grant redistribution rights; see `assets/controllers/README.md` for
-provenance and the open questions.
