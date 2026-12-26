@@ -1,8 +1,15 @@
 # Changelog
-## Unreleased (2026-12-25): Street12-NX v1.0.0 lessons, optional stick range and latching
+## 0.6.0 (2026-12-26): Street12-NX v1.0.0, MVP Baseball 2005 NX and PES18-NX
+
+Named after the PES18-NX integration went smoothly (maintainer decision 2026-12-26: 0.6.0 for a smooth integration,
+0.5.0 had there been issues). 1.0 waits for many more ports. nxci itself is still **not hardware-validated** with real
+controllers: its new code has PC tests and a devkitA64 build (A), and PES18-NX ran its `PairingTrigger` on a Switch
+OLED with one virtual Pro Controller only.
+
+### Street12-NX v1.0.0 lessons, optional stick range and latching (2026-12-25)
+
 Street12-NX reached v1.0.0 (Ultimate `33d4b46a`). Its controller changes were inspected (S) and folded in. The
-maintainer tested Street12-NX's right-stick fix on a Switch OLED (H for Street12-NX). Still 0.2.1-draft: nxci itself is
-**not hardware-validated**; its new code has PC tests and a devkitA64 build only (A).
+maintainer tested Street12-NX's right-stick fix on a Switch OLED (H for Street12-NX).
 
 * **Optional stick range and tap / flick latching** (maintainer decision 2026-12-25), **off by default**: `include/nxci/stick.h` (`StickOptions`, `NormalizeOuterRing`, `FlickLatch`, `InputLatch`) and `ManagerConfig::stick`. With a latch on, `Update()` also reads each connected source's HID sample ring (`hidGetNpadStates*`, up to 16 samples, same style choice as libnx `padUpdate()`, oriented like the live state), primes it after every reset (start-up, reconnect, controller applet) and folds taps and flicks made between frames into one frame. No heap, no RTTI or exceptions, C++17. A default config behaves as before. 26 host assertions added (3,286 in total); see `docs/performance.md` and hardware items 25 and 28.
 * **`.gitattributes`:** LF for text, code, docs and scripts, CRLF for `.bat`, binary assets untouched, whatever `core.autocrlf` says, so package hashes are reproducible. The index already held LF, so only working copies changed.
@@ -51,6 +58,20 @@ maintainer tested Street12-NX's right-stick fix on a Switch OLED (H for Street12
 * Supersedes the 2026-12-23 decision to keep the vector diagram as the logo-free fallback.
 * `AI-PROMPT.md` rule 11 now lists the angled Pro Controller and says which picture fits which original angle;
   `assets/templates` is described as layouts only.
+
+### PES18-NX case study (2026-12-26)
+
+* New `references/PES18-NX.md`: PES18-NX v0.98.0 (GPL-3.0, Xbox 360 static recompilation, eight players) compiles
+  nxci's `pairing.h` and `input_map.h`, unchanged, into its own nine-source driver. Its console runs used one virtual
+  Pro Controller, so nxci is still not hardware-validated with real controllers. Findings PES1–PES4 in
+  `references/implementation-review.md`; hardware items 6, 14 and 15 updated.
+* Lessons folded in: no context switch when the game's menus and play read different logical buttons
+  (`docs/input-mapping.md` §4); saved custom layouts after a by-letter to by-position update (§5); prompts in the
+  game's own picture font redrawn as it is read (`docs/button-prompts.md` §6); style changes that apply from the next
+  start (`docs/button-prompts.md`, `docs/controller-settings.md`); prompts the game resolves from the player's layout
+  (`docs/game-specific-integration.md` §2); the setup screen reused in the pause menu (`docs/controller-pairing.md`
+  §3); side features that still count to the original player limit (`docs/multiplayer.md` §6); two checklist items
+  (`docs/validation-checklist.md` §6).
 
 ## 0.2.1-draft (2026-12-23): audit fixes
 Fixes from a line-by-line audit of 0.2.0-draft (2026-12-22), packaged as 0.2.1-draft by the maintainer's decision so

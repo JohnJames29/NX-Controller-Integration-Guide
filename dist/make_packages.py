@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: BSD-3-Clause
-"""Build the v0.2.1-draft packages of the NX Controller Integration Guide (packaging only; nothing is published).
+"""Build the v0.6.0 packages of the NX Controller Integration Guide (packaging only; nothing is published).
 
-  NX-Controller-Guide-v0.2.1-draft-Private.zip           everything needed for private port integration
-  NX-Controller-Guide-v0.2.1-draft-Public-Candidate.zip  openly licensed content only, subject to release approval
-  NX-Controller-Guide-v0.2.1-draft-Photo-Masters.zip     release asset pack: the eight full-resolution public-domain
+  NX-Controller-Guide-v0.6.0-Private.zip           everything needed for private port integration
+  NX-Controller-Guide-v0.6.0-Public-Candidate.zip  openly licensed content only, subject to release approval
+  NX-Controller-Guide-v0.6.0-Photo-Masters.zip     release asset pack: the eight full-resolution public-domain
                                                          photos and masters, kept out of git (docs/asset-distribution.md)
 
 All are deterministic: sorted entries, fixed timestamps (STAMP) and DEFLATE level 9. Each carries a generated package
 note and SHA-256 manifest. The Photo-Masters pack names them PACKAGE-photo-masters.md / MANIFEST-photo-masters.sha256
 and shares the top folder, so it extracts straight over the Public Candidate. SHA256SUMS-<version>.txt lists the zips.
-The frozen 0.2.0-draft zips in dist/ are never touched (different names).
+Earlier packages in dist/ (the frozen 0.2.0-draft, 0.2.1-draft) are never touched (different names).
 Run: python dist/make_packages.py [--out DIR]   (default DIR: dist/; --out builds a check copy elsewhere)
 """
 import fnmatch
@@ -21,10 +21,10 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, 'dist')
-VERSION = '0.2.1-draft'
-DATE = '2026-12-23'
+VERSION = '0.6.0'
+DATE = '2026-12-26'
 TOP = f'NX-Controller-Guide-v{VERSION}'
-STAMP = (2026, 12, 23, 0, 0, 0)
+STAMP = (2026, 12, 26, 0, 0, 0)
 
 # Never packaged: VCS, packages, build output, caches, and workspace-only notes (local paths, third-party archive).
 COMMON_EXCLUDE = ['.git/*', 'dist/*', '*/__pycache__/*', '*.pyc', 'tests/host/out/*', 'tests/host/nxci_tests*',
@@ -47,8 +47,8 @@ PHOTO_MASTERS = [
 FORBIDDEN_TEXT = ['C:\\Users\\', 'C:/Users/', '/c/Users/', '@gmail.com']
 FORBIDDEN_PATHS = ['assets/controllers/street12/', 'assets/controllers/candidates/gemini', 'private/', '_PRIVATE']
 
-STATUS = (f'Status: development draft **{VERSION}** ({DATE}). It supersedes 0.2.0-draft (2026-12-14) with the audit '
-          'fixes listed in `CHANGELOG.md`. It is **not hardware-validated**.')
+STATUS = (f'Status: **{VERSION}** ({DATE}), a pre-1.0 development release. It supersedes 0.2.1-draft (2026-12-23); '
+          'the changes are in `CHANGELOG.md`. It is **not hardware-validated** with real controllers.')
 
 
 def all_files():

@@ -12,6 +12,7 @@ customisation it already supports. Change only what is needed:
 * **The action descriptions**: unchanged, unless they mention an original-platform button by name.
 * **Navigation**: A confirms, B goes back (the menu table), and the footer prompts say so.
 * **Preset changes**: every label, callout and description that depends on the preset updates immediately.
+* **Prompt style changes**: apply at once where the game reloads its glyphs, otherwise from the next start, and say which on the row (PES18-NX).
 
 `examples/controller-settings/controls_screen.cpp` builds the rows from the shared tables:
 

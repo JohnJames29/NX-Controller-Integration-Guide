@@ -7,14 +7,14 @@ Status: **decided (maintainer, 2026-12-23): option C, a separate release asset p
 
 | Package (`dist/`) | Holds | Who needs it |
 |---|---|---|
-| `NX-Controller-Guide-v0.2.1-draft-Public-Candidate.zip` | Everything openly licensed **except** the eight files below, including the six ready-to-use views, anchors and reports | Every port |
-| `NX-Controller-Guide-v0.2.1-draft-Photo-Masters.zip` | **Only** the eight full-resolution files below (40.9 MB), with `PACKAGE-photo-masters.md` and `MANIFEST-photo-masters.sha256` | Only to regenerate controller views |
-| `NX-Controller-Guide-v0.2.1-draft-Private.zip` | Everything, the eight files included | The maintainer and private port work |
+| `NX-Controller-Guide-v0.6.0-Public-Candidate.zip` | Everything openly licensed **except** the eight files below, including the six ready-to-use views, anchors and reports | Every port |
+| `NX-Controller-Guide-v0.6.0-Photo-Masters.zip` | **Only** the eight full-resolution files below (40.9 MB), with `PACKAGE-photo-masters.md` and `MANIFEST-photo-masters.sha256` | Only to regenerate controller views |
+| `NX-Controller-Guide-v0.6.0-Private.zip` | Everything, the eight files included | The maintainer and private port work |
 
 In git, `.gitignore` keeps the eight files out of history; everything else in `candidates/commons-evan-amos/` and
 `candidates/generated/` may be committed.
 
-**Installing the pack.** Both zips use the same top folder (`NX-Controller-Guide-v0.2.1-draft/`) and repository
+**Installing the pack.** Both zips use the same top folder (`NX-Controller-Guide-v0.6.0/`) and repository
 paths. Extract the Photo-Masters zip in the same place as the Public Candidate zip and the files land where the
 scripts expect them; the pack's own note and manifest have distinct names, so nothing is overwritten. In a git
 checkout, copy the pack's `assets/` folder over the checkout's `assets/`. Verify with

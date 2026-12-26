@@ -82,6 +82,8 @@ For each player count N the game claims, using N **different** physical controll
 - [ ] Two-player (and more) screens: every player's controller icon and prompts, not only player 1's
 - [ ] Screens that appear only in some game states (for example a baserunning minimap shown only with runners on base). A scripted route may need several attempts when the game is random
 - [ ] Each replaced texture logs one line when it loads, and every expected line appears in a hardware log
+- [ ] Text edits that replace controller words: read every changed line in every language (a PES18-NX rule removed the word "Switch" from sentences)
+- [ ] Automated runs: a setting turns automatic pairing off, because the applet waits for a person; a PC build may stand in for the applet by confirming at once, so the trigger rules show in the log
 
 ## 7. Persistence (A + H)
 

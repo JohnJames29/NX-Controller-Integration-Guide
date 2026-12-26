@@ -74,6 +74,11 @@ if (trigger.Update(on_pairing_screen, match_live, overlay_open, pads.ConnectionS
   * `kOncePerSession` asks on the first visit only.
 * Cancelling spends the visit. Nothing loops back on the same screen.
 
+**List every caller of the setup screen.** A game can reuse its setup screen inside the pause menu: PES 2018 opens
+Select Sides again as the pause menu's Side Settings. A trigger tied to the screen alone would open the applet
+mid-match. PES18-NX tells the two apart by the argument each caller passes to the screen's constructor, and pairs only
+from the front end's copy.
+
 ## 4. What must never happen
 
 These rules are tested in `tests/host/test_main.cpp` (`TestPairingTrigger`, `TestShoulderCombosNeverPair`).

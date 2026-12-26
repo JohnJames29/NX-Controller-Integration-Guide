@@ -1,6 +1,6 @@
 # Integration checklist (any port)
 
-Status: draft, 0.2.1-draft. This is a one-page map of what every port must implement. Each section names the
+Status: 0.6.0 (not hardware-validated). This is a one-page map of what every port must implement. Each section names the
 nxci API and points to the detailed guide. Nothing here assumes a particular engine, input system or texture format.
 Street12-NX, WOTW-NX and Barnyard-NX appear only as worked examples.
 

@@ -125,6 +125,11 @@ This is Street12-NX's rule ("taken when no face button is held"). Holding B to s
 turns into A halfway through the press. The shoulders and triggers map the same way in both tables, so they never
 delay the switch.
 
+**Best case: no switch at all.** Before looking for the menu state, check whether the game reads different *logical*
+buttons in menus and in play (separate menu-confirm and gameplay actions in its input code). PES18-NX found this in
+PES 2018: turning only the match's four face buttons by position gives both mappings at once, with no `ContextMapper`,
+no neutral gate at pause and nothing to go wrong at kick-off ([../references/PES18-NX.md](../references/PES18-NX.md)).
+
 How you detect the context is game-specific (see [game-specific-integration.md](game-specific-integration.md)):
 
 | Moment | Context | Notes |
@@ -170,6 +175,11 @@ remapping, or you have a documented reason, and then:
 
 * Validate the table with `IsBijective()`. A physical button that presses two original buttons is rejected by `check_controls.py`.
 * Prompts follow automatically, as long as every glyph goes through `ResolvePrompt` with that player's table. Static textures do **not** follow. That is why Street12-NX's port-level overlay remap (`input_p1_*`) can contradict its loading cards (see `references/implementation-review.md`).
+
+**A player's saved custom layout.** When an update moves a port from by-letter to by-position play, a custom layout
+the player made in the older build to put actions back in their places is now turned twice. Do not edit the save.
+Tell the player to choose the default preset once, in the release notes and on the README's first screen
+(PES18-NX).
 
 ## 6. The controls manifest (CI)
 

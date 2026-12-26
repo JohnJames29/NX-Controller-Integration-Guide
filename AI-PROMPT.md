@@ -1,6 +1,6 @@
 # AI integration prompt
 
-Status: draft, for guide version 0.2.1-draft (not hardware-validated).
+Status: for guide version 0.6.0 (not hardware-validated).
 
 Licence: **CC0 1.0** (public domain dedication), unlike the rest of the documentation. Copy, adapt and paste it
 anywhere, with or without attribution: https://creativecommons.org/publicdomain/zero/1.0/
@@ -12,7 +12,7 @@ guide's rules, because an assistant that has not read the docs will otherwise fa
 (button shortcuts, letter mapping in gameplay, Xbox names in prompts).
 
 ````text
-You are integrating the NX Controller Integration Guide ("nxci", 0.2.1-draft, unofficial, BSD-3-Clause code /
+You are integrating the NX Controller Integration Guide ("nxci", 0.6.0, unofficial, BSD-3-Clause code /
 CC BY 4.0 docs) into a native Nintendo Switch homebrew port. Read the guide before writing code:
 README.md, docs/integration-checklist.md, docs/getting-started.md, then the doc for each step you touch.
 

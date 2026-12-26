@@ -110,6 +110,26 @@ players.
 * automatic detection of button discs, with a manual list for misses;
 * a scripted pad with a second player, for testing two-controller screens.
 
+## PES18-NX
+
+v0.98.0 (local tree `769ef1e6`), reviewed 2026-12-26 from the port's integration report and its source (see
+[PES18-NX.md](PES18-NX.md)). Compiles nxci's `pairing.h` and `input_map.h` (byte-identical to `30fdeeb`) into its own
+nine-source driver; no `ControllerManager`. Eight local players. Hardware runs used one virtual Pro Controller.
+
+| # | Severity | Finding | Where | Recommendation |
+|---|---|---|---|---|
+| PES1 | Medium | **A button combination still opens the port's settings menu** (`input_menu_combo`, A+B+X+Y+L+R; that menu holds the Controllers row). The L+R+ZR applet shortcut is off. Whether the game pauses while the menu is open was not checked | `app/src/game_menu.cpp`, `switch_input_driver.cpp` | Pause the game while the menu is open, or open it from the pause menu (recommendation 12) |
+| PES2 | Low | The prompt style changes from the next start, because the game keeps its font in GPU memory | `app/src/pes18_prompts.cpp` | Documented; the settings row says so ([../docs/button-prompts.md](../docs/button-prompts.md)) |
+| PES3 | Low | Role control (three a side) and player profiles (four) still count to the original limits with eight players | game code | Left as the original; listed in [../docs/multiplayer.md](../docs/multiplayer.md) §6 |
+| PES4 | Low | No real controller used with this version; all H results come from a virtual Pro Controller | report | Run [PES18-NX.md](PES18-NX.md)'s open list with real controllers |
+
+**What PES18-NX does better:**
+
+* no context switch at all, because the game's menus and play read different logical buttons ([../docs/input-mapping.md](../docs/input-mapping.md) §4);
+* prompts redrawn inside the game's own picture font as it is read, in every language, with no game art shipped ([../docs/button-prompts.md](../docs/button-prompts.md) §6);
+* the game's own command-to-picture table turned with the match, so its cards name the right buttons;
+* the pause menu's copy of Select Sides told apart from the front end's, so pairing never opens mid-match.
+
 ## nxci itself (line-by-line audit, 2026-12-22)
 
 Evidence level S (source) and A (PC build/tests) only. Fixed in 0.2.1-draft:
@@ -143,4 +163,5 @@ see `docs/performance.md`).
 9. **Override textures by an explicit, screen-confirmed list**, never by name similarity alone (Barnyard-NX B4), and fit every size or state variant separately (B2).
 10. **Prefer text-rendered prompts** where the port owns the font code (Barnyard-NX). Use texture swaps where it does not (Street12-NX).
 11. **Draw glyphs over atlases at load time** rather than shipping edited atlases (MVP Baseball 2005 NX), keyed by a content hash that is the same on the PC and the Switch.
-12. **Port overlays pause the game**, whatever opens them (MVP Baseball 2005 NX M7).
+12. **Port overlays pause the game**, whatever opens them (MVP Baseball 2005 NX M7, PES18-NX PES1).
+13. **Look for separate logical menu and play buttons first**: when the game has them, turn only the play buttons and skip the context switch (PES18-NX).

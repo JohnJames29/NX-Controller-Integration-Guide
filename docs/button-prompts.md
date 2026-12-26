@@ -47,6 +47,8 @@ it or use the neutral (black) variant the game also ships.
    * a footer drawn with Nintendo glyphs.
 3. Save immediately, then apply.
 4. Settings → "Button prompts" changes it later and writes the same key.
+   It applies without a restart where the game reloads its glyphs. Where it keeps them in GPU memory after loading
+   (PES18-NX's font), it applies from the next start, and the settings row must say so.
 
 ![Prompt selection](../assets/previews/prompt_selection_example.png)
 
@@ -182,3 +184,15 @@ wrapping, centring, width measurement and the game's own `[button]` tags keep wo
 
 The same idea works with Kenney's own font (`Fonts/`), if the engine can render TTF/OTF: map the game's button tags
 to Kenney's character map. Check that the font's metrics put the glyph on the baseline the way step 4 does.
+
+### When the prompts are the game's own picture font
+
+In some games the prompts are already characters: private-use code points of a small picture font in one data file,
+and the port does not own the renderer. PES18-NX ([../references/PES18-NX.md](../references/PES18-NX.md)) redraws that font's pictures in memory as the file is
+read, which changed the text prompts in all seven of PES 2018's languages at once:
+
+* unpack the original file in memory, draw the new glyphs over the old pictures, and return the result to the read; the
+  disc's files do not change and no game art ships;
+* check the file's size and CRC first, and leave an unknown version alone;
+* repacked data can be larger than the original: find room the console version never reads (PES18-NX used other
+  platforms' controller pictures in the same file).

@@ -76,3 +76,9 @@ Claim N players only when all of the following hold:
 Do not hardcode 4. nxci supports up to 8 (`kMaxPlayers`), and the applet's limit is applied automatically: 8 on HOS
 8.0.0+, otherwise 4. The validation procedures for 2, 4 and 8 players are in
 [validation-checklist.md](validation-checklist.md) §5.
+
+**Features that count players on their own.** Widening a game beyond its original count (PES18-NX: four to eight,
+[../references/PES18-NX.md](../references/PES18-NX.md)) can leave side features counting to the old limit even when the match works. PES 2018 had three: the
+reconnect pause (players 1–4 only; PES18-NX extended it), role control (three a side, left as it is) and player
+profiles (four, left as they are). List every feature that keeps a per-player count or array (pause on loss, profiles,
+roles, statistics, save slots, colours) and decide for each.
