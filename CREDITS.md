@@ -31,5 +31,12 @@ Fonts used by `tools/make_assets.py` at generation time are the system's Arial, 
 ## Contributors
 
 * The Street12-NX, WOTW-NX and Barnyard-NX maintainers, for the reference implementations.
+* **xsaja** ([MVP Baseball 2005 NX](https://github.com/xsaja/mvpbaseball05-nx)), the first developer outside the
+  project to build a port's controls from this guide, and its first external tester. Their notes on applying v0.2.0-draft
+  contributed the runtime-overlay method for glyph atlases, the button-disc detection rules, the two glyph styles and
+  the 1 px rim warning, linked outline textures, square plates, the photo-downscaling advice and the expanded testing
+  checklist, and their port prompted the menu-state fallback and the trigger-label exception
+  ([references/MVP-Baseball-2005-NX.md](references/MVP-Baseball-2005-NX.md)). The guide restates these ideas in its own
+  words; no code or art was taken from the GPL-3.0 port.
 * Kenney, for the CC0 Input Prompts.
 * The switchbrew and devkitPro projects.

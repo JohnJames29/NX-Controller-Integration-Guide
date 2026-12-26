@@ -79,6 +79,9 @@ For each player count N the game claims, using N **different** physical controll
 - [ ] Controller settings: the labels follow presets; the footer reads A/B correctly on every tab
 - [ ] Instructional loading screens: press every listed button in a match and confirm the action
 - [ ] Controller settings, loading screens, tutorials, HUD and real gameplay all agree
+- [ ] Two-player (and more) screens: every player's controller icon and prompts, not only player 1's
+- [ ] Screens that appear only in some game states (for example a baserunning minimap shown only with runners on base). A scripted route may need several attempts when the game is random
+- [ ] Each replaced texture logs one line when it loads, and every expected line appears in a hardware log
 
 ## 7. Persistence (A + H)
 

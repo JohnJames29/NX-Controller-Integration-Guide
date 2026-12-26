@@ -116,6 +116,18 @@ python tools/prompt_fit.py --original dump/4f9b2aae61500021.png --icon assets/ke
 The tool also prints the **visual weight** (mean alpha in the box). A large difference means a filled glyph is
 replacing a ring, or the reverse. Choose the other Kenney variant.
 
+**Kenney's glyphs are white silhouettes with the letter cut out.** Used as they are, the game's background shows
+through the letter. Pick one of two styles and use it everywhere:
+
+* a dark, Switch-like button with a white letter: put a dark disc or plate behind the silhouette;
+* a white button with a dark letter: fill the cut-out letter.
+
+Avoid a 1 px light rim around a dark button. At 32 px it breaks into stray dots on diagonals. Use a rim of 2 px or
+more, or none (MVP Baseball 2005 NX, [../references/MVP-Baseball-2005-NX.md](../references/MVP-Baseball-2005-NX.md)).
+
+**Square originals need square replacements.** A rounded shoulder glyph placed on a square original's box leaves the
+original's corners showing. Draw a full square plate with the letter on it.
+
 Checklist per prompt:
 
 * size, aspect ratio, position, alignment and padding match the original;

@@ -29,7 +29,7 @@ from preparing them:
 2. **Expect background-removal debris.** The originals carried thousands of near-invisible alpha specks, pinholes and a 1 px light halo. Clean them with `tools/clean_alpha.py`, which keeps the geometry and leaves 99.6 % or more of opaque pixels untouched. Then check with `tools/validate_controller_assets.py`.
 3. **Verify every label against a genuine photo.** View4's ZL/L/ZR/R placement is correct, but the labels are larger and whiter than the real, subtle grey prints. AI images can drift in details like these, so check letters, icons and button order at full resolution.
 4. **Check orientation automatically.** Landmark relations (A right of Y, X above B, ZL above L, − left of +) catch mirrored or flipped images.
-5. **Measure similarity to the references.** View3 and View4 match the Nintendo product photos almost exactly (silhouette IoU ≥ 0.98, greyscale correlation ≥ 0.99). A close match makes a drop-in replacement easy: every control lands within 0.8 px of the console-verified positions. It also means the images may inherit the photos' rights. **AI generation does not clear copyright, trademark or design rights.** Record the prompts and inputs, and get a rights decision before publishing.
+5. **Measure similarity to the references.** View3 and View4 match the Nintendo product photos almost exactly (silhouette IoU ≥ 0.98, greyscale correlation ≥ 0.99). A close match makes a drop-in replacement easy: every control lands within 0.8 px of the console-verified positions. It also means the images may inherit the photos' rights. **AI generation does not clear copyright, trademark or design rights.** Record the prompts and inputs, and get a rights decision before publishing. Treat an AI render that closely resembles an official product photo as that photo: private builds only until its rights are reviewed.
 6. **Place by measurement, never by distortion.** Use a uniform fit to the old texture's control positions, then a cross-correlation refinement (`photo_fit.match_offsets`). Recompute each leader line individually from the game's fixed markers.
 
 ## 1c. The preferred set: Gemini from public-domain references only
@@ -122,5 +122,6 @@ buttons for diagrams with trigger callouts is what Street12-NX used.
 ## 4. Quality rules
 
 * Resample with premultiplied alpha (both tools do), and never upscale a bitmap beyond about 2× its native resolution. Use vector art instead.
+* Scale large photos down first (for example to about 512 px on the long side, or twice the target size) before any image step written in pure Python. A standard-library PNG reader is very slow on 3,000 px photos; Pillow or the OS image APIs are fine for that one step.
 * Match the original's alpha treatment: hard cut-out, soft shadow, or baked background.
 * Check readability at 720p handheld. Button letters on a small diagram should still be legible. If they are not, enlarge the face buttons in the drawing (not in a stretch) or rely on the callout labels.

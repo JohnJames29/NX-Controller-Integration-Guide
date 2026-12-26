@@ -87,6 +87,29 @@ Source v0.92.0 (`8d6a7b4`), reviewed 2026-12-14 (see [Barnyard-NX.md](Barnyard-N
 * a binding audit against the dumped runtime bindings;
 * load-before-release for swapped textures, which fixed black tiles on Ryujinx.
 
+## MVP Baseball 2005 NX
+
+Source v0.3.0 (`b62fa121`), reviewed 2026-12-26 (see [MVP-Baseball-2005-NX.md](MVP-Baseball-2005-NX.md)). Built from the
+guide's v0.2.0-draft documents only, with no nxci code, so none of this is evidence about nxci itself. Up to four
+players.
+
+| # | Severity | Finding | Where | Recommendation |
+|---|---|---|---|---|
+| M1 | Medium | **Menus confirm with B.** One by-position table serves menus and play; the footers are redrawn truthfully ("B Advance"). The port's own overlay selects with A, so the two disagree. | `switch/input.cpp`, `switch/menu.cpp` | Detect the menu state and use the two tables ([../docs/input-mapping.md](../docs/input-mapping.md) §4). Until then, the shipped single table is the documented fallback; make the overlay follow it or show its own buttons |
+| M2 | Low | **Triggers on L/R, White/Black on ZL/ZR**, the reverse of the guide's default, because the game labels its triggers "L" and "R" | `switch/input.cpp` | Acceptable as the documented exception (input-mapping §2). Record it in the manifest and check that held actions sit on ZL/ZR |
+| M3 | Medium | **No pairing applet.** Players 2–4 must pair in System Settings before starting the game | no `hidLa*` call | Open the applet from Select Team (game state), plus a menu item ([../docs/controller-pairing.md](../docs/controller-pairing.md)) |
+| M4 | Low | Player 1 is `padInitializeDefault`: the handheld Joy-Cons and No.1 drive player 1 together | `input::Init` | One `PadState` per source ([../docs/multiplayer.md](../docs/multiplayer.md)) |
+| M5 | Low | No hold type set, while `HidNpadStyleSet_NpadStandard` accepts single Joy-Cons: a lone sideways Joy-Con is not rotated (unverified on hardware) | `input::Init` | `hidSetNpadJoyHoldType(Horizontal)` and `OrientSideways`, or exclude the single Joy-Con styles |
+| M6 | Low | No disconnect handling beyond neutral input, and a button held while a controller connects counts as a press | `input::Read` | `PlayerSlotTable` events; pause on loss of the only controller |
+| M7 | Medium | **− + R3 opens the settings overlay over a running game** (input is withheld from the game, but play continues) | `menu::Filter` | Pause the game while the overlay is open, or open it from the pause menu ([../docs/controller-pairing.md](../docs/controller-pairing.md) §4) |
+
+**What MVP Baseball 2005 NX does better:**
+
+* **runtime overlays for glyphs inside atlases** (`<hash>.over.png`), so no game art ships (adopted in [../docs/texture-replacement.md](../docs/texture-replacement.md) §5);
+* a content hash stable across runs and between the PC and Switch builds, and no hashing at all when nothing is replaced;
+* automatic detection of button discs, with a manual list for misses;
+* a scripted pad with a second player, for testing two-controller screens.
+
 ## nxci itself (line-by-line audit, 2026-12-22)
 
 Evidence level S (source) and A (PC build/tests) only. Fixed in 0.2.1-draft:
@@ -103,8 +126,9 @@ code is `kFailed`); the `applet_busy_` guard (set before, cleared on the single 
 `kSkipped`); the `.tmp` fallback (remove-then-rename, `Load()` falls back only when the main file is missing); the
 gate's timing and release rules; the sideways rotation tables (match SDL and both ports); no button combination opens
 the applet, a debug UI or quits (the test NRO's single `+` quit is a test-harness control, not a combination, and the
-NRO must not ship). Kept as is: Vertical hold type when single Joy-Cons are disabled; no latching (see
-`docs/performance.md`).
+NRO must not ship). Kept as is: Vertical hold type when single Joy-Cons are disabled. Added later (`35efaf6`,
+2026-12-25): optional stick-range normalisation and tap / flick latching, both off by default (`ManagerConfig::stick`,
+see `docs/performance.md`).
 
 ## Cross-project recommendations for future ports
 
@@ -118,3 +142,5 @@ NRO must not ship). Kept as is: Vertical hold type when single Joy-Cons are disa
 8. **Hardware evidence logged per item**, with the model, firmware and controllers used.
 9. **Override textures by an explicit, screen-confirmed list**, never by name similarity alone (Barnyard-NX B4), and fit every size or state variant separately (B2).
 10. **Prefer text-rendered prompts** where the port owns the font code (Barnyard-NX). Use texture swaps where it does not (Street12-NX).
+11. **Draw glyphs over atlases at load time** rather than shipping edited atlases (MVP Baseball 2005 NX), keyed by a content hash that is the same on the PC and the Switch.
+12. **Port overlays pause the game**, whatever opens them (MVP Baseball 2005 NX M7).

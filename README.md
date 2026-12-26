@@ -75,7 +75,7 @@ while (appletMainLoop()) {
 | [docs/validation-checklist.md](docs/validation-checklist.md) | Source, PC, emulator and hardware checks; 2, 4 and 8-player procedures |
 | [docs/licensing.md](docs/licensing.md) | Licences, provenance and what must stay private |
 | [docs/asset-distribution.md](docs/asset-distribution.md) | Repository size: the three packages, and the Photo-Masters release asset with the eight full-resolution photos and masters |
-| [references/](references/) | What WOTW-NX, Barnyard-NX and Street12-NX do, an implementation review, and the hardware items still open |
+| [references/](references/) | What WOTW-NX, Barnyard-NX and Street12-NX do, the MVP Baseball 2005 NX case study (built from these docs), an implementation review, and the hardware items still open |
 
 ## Repository layout
 
@@ -99,7 +99,7 @@ tests/               host C++ tests (tests/host) and Python tool tests (tests/to
 
 ## What has been verified
 
-* **Source inspection**: WOTW-NX v0.94.1, Street12-NX (original and Ultimate, v0.91.0; the controller changes up to v1.0.0 `33d4b46a`) and Barnyard-NX v0.92.0 (public source archive, commit `8d6a7b4`).
+* **Source inspection**: WOTW-NX v0.94.1, Street12-NX (original and Ultimate, v0.91.0; the controller changes up to v1.0.0 `33d4b46a`) and Barnyard-NX v0.92.0 (public source archive, commit `8d6a7b4`). MVP Baseball 2005 NX v0.3.0 (`b62fa121`), by xsaja, was built from the v0.2.0-draft docs alone and was the guide's first external test; its source was read as a case study, not as validation of nxci.
 * **Against libnx 4.12.0 headers and `hid_la.c`**: every libnx call. The backend and the test NRO compile and link with devkitA64 16.1 and `-Wall -Wextra`.
 * **PC tests**: 3,286 host assertions with g++ 15.2 `-Wall -Wextra -Werror` (2026-12-25; the 0.2.0-draft baseline of 3,251 passed under MSVC `/W4 /WX`, which the audit did not re-run), 45 Python tool tests (including asset-validation tests that run when the private candidate assets are present), and the example manifest checked against tables generated from C++. The audited backend and test NRO also rebuild cleanly with devkitA64 16.1.
 * **Controller assets**: the preferred realistic candidates (Gemini, public-domain references only) pass `tools/validate_controller_assets.py` (transparency, orientation, texture sizes, DXT5 format and decode quality), and every Street12-NX callout lands on its control. See [`assets/controllers/README.md`](assets/controllers/README.md).

@@ -39,6 +39,22 @@ thumb), consider whether ZL/ZR or a documented `"positional_exceptions"` entry f
 `"White"` and `"Black"` as original-button names, and `check_controls.py` rejects "White button" / "Black button" in
 player-facing text.
 
+**Narrow exception: an original UI that already labels its triggers L and R.** MVP Baseball 2005 NX
+([../references/MVP-Baseball-2005-NX.md](../references/MVP-Baseball-2005-NX.md)) maps the Xbox triggers to Switch L/R and
+White/Black to ZL/ZR, because the game's own prompts call the triggers "L" and "R". Weigh both sides before copying it:
+
+* **Redraw.** The default needs every trigger prompt redrawn as ZL/ZR. The exception keeps the original "L"/"R" true,
+  but White and Black then need ZL/ZR glyphs instead. MVP redrew its L/R plates in the Switch style anyway, so the
+  saving was small.
+* **Ergonomics.** ZL and ZR sit under the index fingers, where the original's triggers were. Actions held for a long
+  time or pressed together with a face button (sprint, a modifier, a charge) belong there. Put the original's trigger
+  actions on L/R only if they are short presses.
+* **Players' expectations.** Black on ZR sits where Xbox 360 players expect RT, which is how players and porters end up
+  mistaking Black for RT.
+
+If you take the exception, record all four buttons in `"positional_exceptions"` with the reason, and say which button
+is which in the port's controls notes.
+
 ![Positional mapping](../assets/previews/positional_mapping.png)
 
 This table illustrates positional preservation. It is **not** a mandatory mapping: verify the original game's real
@@ -118,6 +134,27 @@ How you detect the context is game-specific (see [game-specific-integration.md](
 | **Pause menu during a match** | Menu | It is a menu. Request the change on open and close. |
 | Controls page or loading card that *describes* gameplay | Menu **input**, gameplay **prompts** | Pass the gameplay table to `ResolvePrompt` for the described actions, and the menu table for the footer. This is Street12-NX's "glyph markers" and footer rule. |
 | QTE or minigame inside a match | Gameplay, unless the original treats it as a menu | Check the original. |
+
+### Finding the menu state in a static recompilation
+
+The two tables need the game to tell you when it is in a menu. In a decompilation you read the state directly; in a
+recompilation, use the sources in [game-specific-integration.md](game-specific-integration.md) §2, best first:
+
+1. **Hook the screen-transition function**, or the function that switches the game's own controller mapping between
+   front end and play. Many games keep separate input maps for the two, and the switch point is exactly the moment you
+   need.
+2. **Read a guest-memory field** that holds the current screen or a pause flag. Find it by watching memory while you
+   move between screens in the PC build.
+3. **Marker textures**: a texture only the in-play HUD binds, by content hash, over a window of frames.
+
+Check every transition in the list below, plus the pause menu, before trusting the detection.
+
+**Fallback when the menu state cannot be detected reliably.** Use one by-position table everywhere, redraw every
+prompt, menus included, so it shows the button actually pressed (footers then read "B" for confirm), and offer a
+by-letter setting for players who prefer A to confirm. Record the deviation in `"positional_exceptions"` and in the
+port's controls notes. MVP Baseball 2005 NX v0.3.0 ships this way. It is second best: menus then confirm with B,
+against the Switch convention. Any UI the port adds must follow the same choice, or state its own buttons on screen.
+MVP's own overlay selects with A while the game's menus confirm with B.
 
 **Transitions to test:**
 

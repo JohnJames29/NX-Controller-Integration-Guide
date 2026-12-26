@@ -24,6 +24,21 @@ maintainer tested Street12-NX's right-stick fix on a Switch OLED (H for Street12
 * `tools/make_assets.py` no longer writes `assets/previews/loading_screen_example.png`; the vector card stays in
   `assets/templates/loading_screen_template.*`.
 
+### MVP Baseball 2005 NX case study (2026-12-26)
+
+* New `references/MVP-Baseball-2005-NX.md`: the port (v0.3.0, `b62fa121`, GPL-3.0) was built from the v0.2.0-draft
+  docs only, with no nxci code, so it is not validation of nxci. Findings M1–M7 in `references/implementation-review.md`.
+* `docs/input-mapping.md`: how to find the menu state in a static recompilation, and the single-table fallback (one
+  by-position table, truthful redrawn prompts, a by-letter setting). The two-table default is unchanged.
+* `docs/input-mapping.md`: the White/Black → L/R, triggers → ZL/ZR default is unchanged; the reverse is documented as a
+  narrow exception for games whose UI already labels the triggers L and R.
+* `docs/texture-replacement.md` §5: hash-matched runtime overlays for glyph atlases, disc detection rules, square
+  plates, linked outline textures. `docs/button-prompts.md`: two glyph styles, no 1 px light rims.
+  `docs/controller-illustrations.md`: scale photos down before pure-Python steps; AI renders that resemble official
+  photos are treated as those photos. `docs/validation-checklist.md`: two-player screens, state-gated screens, a log
+  line per replaced texture. `docs/controller-pairing.md`: port overlays pause the game.
+* `references/implementation-review.md`: the stale "no latching" note now reflects `35efaf6`.
+
 ### Vector controller diagram removed (2026-12-26)
 
 * Removed `assets/templates/controller_diagram_switch.*` and `loading_screen_template.*` (maintainer decision: the

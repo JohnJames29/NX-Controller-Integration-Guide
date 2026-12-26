@@ -83,6 +83,7 @@ These rules are tested in `tests/host/test_main.cpp` (`TestPairingTrigger`, `Tes
 * The applet never opens during an active match. This includes Street12-NX's other automatic path, which opened the applet when every pad had disconnected (see the exception below).
 * The applet never opens repeatedly while the player stays on one screen.
 * Single-player play is never interrupted. If there is one human and the controllers have not changed, `kWhenChanged` does not ask.
+* **A port's own overlay pauses the game.** Open a settings overlay from the game's pause menu or as a menu item. If a button combination opens it, pause the game while it is open, pick a combination the game never uses in play, and never leave gameplay running underneath. MVP Baseball 2005 NX v0.3.0 opens its overlay with − + R3 over a running game ([../references/MVP-Baseball-2005-NX.md](../references/MVP-Baseball-2005-NX.md)).
 
 **The one acceptable automatic case.** If every controller is gone (all batteries flat), the game cannot continue. In
 that case, **pause the match first** and then show the applet. Nintendo's own games behave this way. Implement it in

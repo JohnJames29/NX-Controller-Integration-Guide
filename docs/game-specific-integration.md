@@ -41,6 +41,8 @@ To adopt nxci in such a port:
   3. **Marker textures.** Use a texture only the target screen binds, identified by content hash. Street12-NX does this for Select Sides (`475c92245ee8ea73`, the per-player controller icon) and for "match live" (`street12_play_markers`, HUD-only textures).
 
      It is robust to code changes, but frame-window based. An overlay that hides the screen counts as leaving it, so pass `suppressed` while your overlays are open. Use frame counts, not wall time, so that an applet or HOME suspension does not count as time away.
+
+  When none of these tells menus from play reliably, use the single-table fallback in [input-mapping.md](input-mapping.md) §4 (MVP Baseball 2005 NX, [../references/MVP-Baseball-2005-NX.md](../references/MVP-Baseball-2005-NX.md)).
 * **App → driver calls**: expose C symbols from the Switch driver and provide weak stubs for the PC build. Street12-NX uses `rex_input_show_controller_applet()` and `rex_input_set_layout_override(int)`. The template is in `examples/controller-pairing/pairing_integration.cpp` (`nxci_request_pairing`).
 
 ## 3. Binary-patched or emulated games

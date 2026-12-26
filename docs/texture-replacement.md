@@ -70,3 +70,39 @@ recompilations but need care:
 
 * Overlays that hide the HUD look like leaving the match. Use a frame window, as Street12-NX does: 8 frames for "live".
 * Several bindings in one frame may need per-bind decisions (Street12-NX's footer rule).
+
+## 5. Glyph atlases and runtime overlays
+
+Most prompts in a console game are not standalone textures. They sit inside large HUD atlases (512×256, 1024×512),
+next to glyphs for other platforms that the game never shows. MVP Baseball 2005 NX
+([../references/MVP-Baseball-2005-NX.md](../references/MVP-Baseball-2005-NX.md)) replaced its menu, pitching and
+baserunning prompts this way without shipping any game art.
+
+**Prefer an overlay to a replacement for atlases.** Ship only your own glyphs, positioned at the original's
+coordinates, and draw them over the game's texture when it loads (MVP names these files `<hash>.over.png`, next to
+`<hash>.png` for full replacements). The pack then holds no game art, and a small layout difference between versions
+moves nothing else in the atlas.
+
+**Make the hash stable.** Hash all of the texture's guest data together with its format, size and palette. The same
+texture then has the same name in every run and on both the PC and the Switch, so you can find it on the PC build and
+ship it for the Switch. Skip hashing entirely when the replacement folder is empty, so normal play costs nothing. Read
+the PNGs with the same decoder on every platform.
+
+**Finding button discs automatically.** Colour alone is not enough:
+
+* Specular highlights make the measured box shorter than the disc, and its top edge shows through. Treat discs as
+  round: box height = box width, measured from the bottom.
+* Cover the original's outline with a 2–3 px margin.
+* Narrow letters push the fill ratio outside the expected range: allow for it.
+* Neighbouring discs overlap. Give each pixel between two discs to the nearer one.
+* Keep a manual list of boxes for the discs detection misses, and use it over the detected box.
+
+**Square glyphs** need a full square plate, not a rounded shoulder shape ([button-prompts.md](button-prompts.md) §4).
+
+**Linked outline textures.** A controller icon may come with a separate outline texture that the game draws behind it
+(MVP's "CPU" outline, also drawn behind each player's icon). Replace both from the same silhouette, or the old shape
+shows around the new icon. Fill the original's box on both axes, add a halo and a soft drop shadow, and keep the
+outline slightly inside the icon. This is the same problem as the companion quads in §3.
+
+**Test the screens a quick run misses**: two-player screens, and screens shown only in some game states. Log one line
+per replaced texture so a hardware log proves each one loaded ([validation-checklist.md](validation-checklist.md) §6).
