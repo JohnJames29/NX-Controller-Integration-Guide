@@ -6,6 +6,12 @@ Named after the PES18-NX integration went smoothly (maintainer decision 2026-12-
 controllers: its new code has PC tests and a devkitA64 build (A), and PES18-NX ran its `PairingTrigger` on a Switch
 OLED with one virtual Pro Controller only.
 
+* **Before going public (2026-12-26):** the packager's personal blocklist terms moved to the untracked
+  `dist/forbidden-text.local.txt` (the packager refuses to build without it), and the repository history was rewritten
+  so no commit carries them; the repository owner's GitHub handle is no longer blocked, so packages may link to the
+  repository. The README now calls 0.6.0 a public pre-release, and `docs/licensing.md` says it has not been legally
+  reviewed.
+
 ### Street12-NX v1.0.0 lessons, optional stick range and latching (2026-12-25)
 
 Street12-NX reached v1.0.0 (Ultimate `33d4b46a`). Its controller changes were inspected (S) and folded in. The

@@ -43,8 +43,10 @@ PHOTO_MASTERS = [
     'assets/controllers/candidates/generated/pro_controller_angled_top_edge_master.png',
     'assets/controllers/candidates/generated/pro_controller_front_rectified_master.png',
 ]
-# Text that must never appear in a public package (personal or workspace-specific).
+# Text that must never appear in a public package: generic patterns here, personal terms in an untracked local file
+# (dist/forbidden-text.local.txt, one per line, '#' for comments), so the blocklist itself publishes nothing personal.
 FORBIDDEN_TEXT = ['C:\\Users\\', 'C:/Users/', '/c/Users/', '@gmail.com']
+LOCAL_FORBIDDEN = os.path.join(ROOT, 'dist', 'forbidden-text.local.txt')
 FORBIDDEN_PATHS = ['assets/controllers/street12/', 'assets/controllers/candidates/gemini', 'private/', '_PRIVATE']
 
 STATUS = (f'Status: **{VERSION}** ({DATE}), a pre-1.0 development release. It supersedes 0.2.1-draft (2026-12-23); '
@@ -239,6 +241,17 @@ def build(name, files, readme, note='PACKAGE.md', manifest_name='MANIFEST.sha256
     return path
 
 
+def load_local_forbidden():
+    if not os.path.isfile(LOCAL_FORBIDDEN):
+        sys.exit(f'refusing to build: {os.path.relpath(LOCAL_FORBIDDEN, ROOT)} is missing (the untracked list of personal '
+                 'terms the public packages are checked against; one per line)')
+    with open(LOCAL_FORBIDDEN, encoding='utf-8') as f:
+        terms = [t.strip() for t in f if t.strip() and not t.lstrip().startswith('#')]
+    if not terms:
+        sys.exit(f'refusing to build: {os.path.relpath(LOCAL_FORBIDDEN, ROOT)} lists no terms')
+    FORBIDDEN_TEXT.extend(terms)
+
+
 def audit_public(files):
     bad = [p for p in files if any(f in p for f in FORBIDDEN_PATHS)]
     hits = []
@@ -255,6 +268,7 @@ def main():
         DIST = os.path.abspath(sys.argv[2])
     elif len(sys.argv) != 1:  # anything else (--help, a typo) must not rebuild dist/
         sys.exit('usage: python dist/make_packages.py [--out DIR]  (no arguments: rebuild the zips in dist/)')
+    load_local_forbidden()
     priv, pub, masters = private_files(), public_files(), master_files()
     for label, files in (('public', pub), ('photo-masters', masters)):
         bad, hits = audit_public(files)

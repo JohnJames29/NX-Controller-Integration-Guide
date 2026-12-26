@@ -1,10 +1,10 @@
 # NX Controller Integration Guide
 
-> **Status: 0.6.0 (2026-12-26), a pre-1.0 development release; supersedes 0.2.1-draft (2026-12-23) and the frozen
-> 0.2.0-draft (2026-12-14).** The code is complete and passes its PC-side tests, and two ports have been built with
-> the guide (MVP Baseball 2005 NX, PES18-NX). It has **not** been validated on Switch hardware with real controllers.
-> 1.0 waits for many more ports, hardware testing and the maintainer's approval for public release (see [`references/hardware-validation-items.md`](references/hardware-validation-items.md)). Do not treat it as a
-> standard until then.
+> **Status: 0.6.0 (2026-12-26), a public pre-release; supersedes 0.2.1-draft (2026-12-23) and the frozen 0.2.0-draft
+> (2026-12-14).** The code is complete and passes its PC-side tests, and two ports have been built with the guide
+> (MVP Baseball 2005 NX, PES18-NX). It has **not** been validated on Switch hardware with real controllers. 1.0 waits
+> for many more ports and real-controller hardware testing (see [`references/hardware-validation-items.md`](references/hardware-validation-items.md)).
+> Do not treat it as a standard until then.
 
 > **Disclaimer.** This guide is an independent, unofficial community project. It is not affiliated with, sponsored
 > by or endorsed by Nintendo. "Nintendo", "Nintendo Switch", the Nintendo Switch logo and "Pro Controller" are

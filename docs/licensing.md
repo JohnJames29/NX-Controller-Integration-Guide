@@ -1,6 +1,8 @@
 # Licensing, provenance and private material
 
-Status: draft. This is not legal advice. Have a qualified person review it before public release.
+Status: 0.6.0, public pre-release. This document has **not been legally reviewed** and is not legal advice: it records
+the maintainer's licensing decisions and the provenance of each part. Have a qualified person review it before relying
+on it, and before 1.0.
 
 ## Licence
 
