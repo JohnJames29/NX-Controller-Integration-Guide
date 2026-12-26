@@ -66,8 +66,10 @@ README.md, docs/integration-checklist.md, docs/getting-started.md, then the doc 
     stretch (tools/diagram_fit.py, tools/photo_fit.py); re-route callouts with leaders and context variants; fit each
     _sm / _big / _lit variant separately; replace companion quads (a player-colour strip under the icon) cut from the
     new controller's outline (tools/highlight_strip.py). Read each texture's real format before encoding a replacement.
-11. Licensing: only redistributable art in public builds (assets/templates CC BY 4.0, assets/kenney CC0, the Evan-Amos
-    public-domain views with the trademark caveat). Never use assets/controllers/street12/ or candidates/gemini-*
+11. Licensing: only redistributable art in public builds: assets/kenney (CC0 glyphs and controller icons),
+    assets/controllers/pro-controller-angled/ (CC0, logo painted out, for originals drawn at an angle), the Evan-Amos
+    public-domain views in candidates/generated/ (for front-facing originals; the Nintendo logo remains, trademark
+    caveat applies) and assets/templates (CC BY 4.0 layouts). Never use assets/controllers/street12/ or candidates/gemini-*
     publicly. Do not copy GPL-3.0 code from Street12-NX app/ or tools/; reimplement behaviour.
 12. Evidence: label every claim S (source inspection), A (automated PC tests), E (emulator) or H (hardware). Never
     claim H without a hardware log naming the console model, firmware and controllers.

@@ -49,6 +49,8 @@ maintainer tested Street12-NX's right-stick fix on a Switch OLED (H for Street12
   game's controller picture. New controls cards start from `examples/controller-diagram/make_photo_loading_card.py`.
 * `examples/controller-diagram/fit_spec.example.json` now fits the angled photo (two callouts flagged for leaders).
 * Supersedes the 2026-12-23 decision to keep the vector diagram as the logo-free fallback.
+* `AI-PROMPT.md` rule 11 now lists the angled Pro Controller and says which picture fits which original angle;
+  `assets/templates` is described as layouts only.
 
 ## 0.2.1-draft (2026-12-23): audit fixes
 Fixes from a line-by-line audit of 0.2.0-draft (2026-12-22), packaged as 0.2.1-draft by the maintainer's decision so
