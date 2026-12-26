@@ -1,27 +1,163 @@
 {
-  "_comment": "Example: place assets/templates/controller_diagram_switch.png into a 512x256 game texture whose ORIGINAL Xbox 360 diagram had its controls at the 'targets' below (illustrative numbers in the style of a dump measurement, not from any real game). Face buttons are matched BY POSITION. Run: python tools/diagram_fit.py examples/controller-diagram/fit_spec.example.json --render out.png",
-  "canvas": [512, 256],
-  "image": "../../assets/templates/controller_diagram_switch.png",
+  "_comment": "Example: place assets/controllers/pro-controller-angled/pro_controller_angled.png (an angled photo, so expect larger residuals than a front view gives) into a 512x256 game texture whose ORIGINAL Xbox 360 diagram had its controls at the 'targets' below (illustrative numbers in the style of a dump measurement, not from any real game). Face buttons are matched BY POSITION. Run: python tools/diagram_fit.py examples/controller-diagram/fit_spec.example.json --render out.png",
+  "canvas": [
+    512,
+    256
+  ],
+  "image": "../../assets/controllers/pro-controller-angled/pro_controller_angled.png",
   "image_points": {
-    "ZL": [570, 156], "ZR": [1478, 156], "L": [560, 264], "R": [1488, 264],
-    "LStick": [600, 476], "RStick": [1244, 676], "DPad": [804, 676],
-    "X": [1480, 372], "A": [1584, 476], "B": [1480, 580], "Y": [1376, 476],
-    "Minus": [864, 392], "Plus": [1184, 392]
+    "ZL": [
+      291.5,
+      199.0
+    ],
+    "ZR": [
+      877.5,
+      198.0
+    ],
+    "L": [
+      286.0,
+      233.5
+    ],
+    "R": [
+      880.5,
+      234.5
+    ],
+    "LS": [
+      280.5,
+      481.0
+    ],
+    "RS": [
+      711.5,
+      598.0
+    ],
+    "Dpad": [
+      417.5,
+      577.0
+    ],
+    "X": [
+      872.5,
+      405.0
+    ],
+    "A": [
+      953.5,
+      461.5
+    ],
+    "B": [
+      869.0,
+      521.5
+    ],
+    "Y": [
+      788.5,
+      463.5
+    ],
+    "Minus": [
+      447.5,
+      387.0
+    ],
+    "Plus": [
+      718.5,
+      386.0
+    ]
   },
   "targets": {
-    "ZL": [92, 30], "ZR": [292, 30], "L": [96, 52], "R": [288, 52],
-    "LStick": [100, 112], "RStick": [236, 160], "DPad": [146, 158],
-    "X": [300, 86], "A": [324, 110], "B": [300, 134], "Y": [276, 110],
-    "Minus": [168, 108], "Plus": [218, 108]
+    "ZL": [
+      92,
+      30
+    ],
+    "ZR": [
+      292,
+      30
+    ],
+    "L": [
+      96,
+      52
+    ],
+    "R": [
+      288,
+      52
+    ],
+    "LS": [
+      100,
+      112
+    ],
+    "RS": [
+      236,
+      160
+    ],
+    "Dpad": [
+      146,
+      158
+    ],
+    "X": [
+      300,
+      86
+    ],
+    "A": [
+      324,
+      110
+    ],
+    "B": [
+      300,
+      134
+    ],
+    "Y": [
+      276,
+      110
+    ],
+    "Minus": [
+      168,
+      108
+    ],
+    "Plus": [
+      218,
+      108
+    ]
   },
   "_targets_note": "targets are the ORIGINAL pad's controls by position: the Switch's X (top) goes where the Xbox Y (top) was, A (right) where B was, B (bottom) where A was, Y (left) where X was. The keys name the Switch control that must land there.",
-  "weights": {"Minus": 0.3, "Plus": 0.3, "L": 0.5, "R": 0.5},
+  "weights": {
+    "Minus": 0.3,
+    "Plus": 0.3,
+    "L": 0.5,
+    "R": 0.5
+  },
   "keep_inside": true,
   "tolerance_px": 6,
   "callouts": [
-    {"label": "Sprint", "marker": [318, 36], "control": "ZR", "reach": 18},
-    {"label": "Shoot", "marker": [342, 110], "control": "A", "reach": 18},
-    {"label": "Pass", "marker": [318, 140], "control": "B", "reach": 18},
-    {"label": "Move Player", "marker": [40, 112], "control": "LStick", "reach": 30}
+    {
+      "label": "Sprint",
+      "marker": [
+        318,
+        36
+      ],
+      "control": "ZR",
+      "reach": 18
+    },
+    {
+      "label": "Shoot",
+      "marker": [
+        342,
+        110
+      ],
+      "control": "A",
+      "reach": 18
+    },
+    {
+      "label": "Pass",
+      "marker": [
+        318,
+        140
+      ],
+      "control": "B",
+      "reach": 18
+    },
+    {
+      "label": "Move Player",
+      "marker": [
+        40,
+        112
+      ],
+      "control": "LS",
+      "reach": 30
+    }
   ]
 }

@@ -13,7 +13,8 @@ The example calls out **every gameplay button** (Home and Capture are system but
 control's rim and crosses no other control or leader; Plus and Y, hidden behind other controls seen from the right,
 get elbow leaders along a row above the face buttons. It is built by
 `examples/controller-diagram/make_photo_loading_card.py`, which refuses a layout with a crossing or rows closer than
-46 px. The logo-free vector layout is `assets/templates/loading_screen_template.svg`.
+46 px. For your own card, use the picture whose angle matches the original's: the angled Pro Controller, or an Evan-Amos
+front view (`assets/controllers/candidates/generated/`).
 
 ## The method (9 steps)
 
@@ -151,5 +152,5 @@ From Barnyard-NX (source only; no hardware evidence reviewed):
 * Keep the original art direction, scale and fonts.
 * No arrow may end between two buttons. Street12-NX's Manual Lob Pass marker had to be fixed with its own leader.
 * No text may overlap the picture.
-* Text must be readable in handheld. At 720p, keep labels at 22 px or more and inside a 5 % safe area. The template marks it.
-* Use `assets/templates/loading_screen_template.svg` as the starting layout for games that need a new card. Its leaders are routed so no line crosses another control (`tools/make_assets.py` warns otherwise).
+* Text must be readable in handheld. At 720p, keep labels at 22 px or more and inside a 5 % safe area (64 px left and right, 36 px top and bottom).
+* Use `examples/controller-diagram/make_photo_loading_card.py` as the starting layout for games that need a new card. It refuses a layout where a leader crosses another control or leader.

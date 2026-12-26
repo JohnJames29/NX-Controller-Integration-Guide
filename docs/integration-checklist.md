@@ -67,8 +67,8 @@ Street12-NX, WOTW-NX and Barnyard-NX appear only as worked examples.
 
 1. **Audit every screen** that shows a controller or a button ([texture-replacement.md](texture-replacement.md) §1).
 2. **Pick an illustration you may use:**
-   * the vector template `assets/templates/controller_diagram_switch.*` (redistributable);
-   * public-domain photographs;
+   * the logo-free angled Pro Controller `assets/controllers/pro-controller-angled/pro_controller_angled.png` for a tilted original;
+   * a public-domain Evan-Amos view (`assets/controllers/candidates/generated/`) for a front-facing original;
    * or approved photorealistic candidates (see `assets/controllers/README.md`).
 3. **Fit without stretching.** Use one uniform scale and offset to the original's control positions (`tools/diagram_fit.py`, `tools/photo_fit.py`). Then check **each callout** lands on its control, and add or recompute leader lines individually ([controller-illustrations.md](controller-illustrations.md)).
 4. **Encode in the original texture's own format and size.** Read the format from the game's texture; do not assume one:

@@ -108,7 +108,7 @@ release of any part needs the maintainer's explicit approval.
 * `references/` (reference-port studies, implementation review, hardware validation items);
 * `examples/controller-manager/nxci-test.nro`: the prebuilt hardware test harness, rebuilt for {v} (devkitA64 16.1, libnx) with the audit fixes. It has never been run on hardware; do not ship it;
 * controller illustrations, with their status recorded in `assets/controllers/README.md`:
-  * `assets/templates/`: the original vector diagram, redistributable;
+  * `assets/controllers/pro-controller-angled/`: the approved angled Pro Controller (Gemini View1, logo painted out), CC0 for the maintainer's rights;
   * `assets/kenney/`: CC0;
   * `assets/controllers/candidates/gemini-public-domain-reference/`, `gemini-pd-cleaned/`, `gemini-pd-textures/` (PNG, DDS, DXT5) and `gemini-pd-templates/`: the **preferred realistic candidates**, Gemini images generated from Evan-Amos's public-domain photographs. Approved for development; **public redistribution pending a rights review**;
   * `assets/controllers/candidates/commons-evan-amos/`, `generated/`: public-domain photographs and views, **including** the eight full-resolution files that public users get from the separate Photo-Masters pack;
@@ -152,7 +152,7 @@ PACKAGE_PUBLIC = """# NX Controller Integration Guide v{v}: PUBLIC CANDIDATE pac
 * `docs/` (start with `docs/integration-checklist.md`), `examples/`, `tools/` (including `tools/dxt5.py`), `tests/`, `references/`. Documentation under CC BY 4.0;
 * `AI-PROMPT.md`: a copy-pasteable integration prompt for AI coding assistants, **CC0** (no attribution needed);
 * openly licensed controller art:
-  * `assets/templates/`: the original vector diagram and templates, CC BY 4.0;
+  * `assets/controllers/pro-controller-angled/`: the approved angled Pro Controller (logo painted out), CC0 for the maintainer's rights;
   * `assets/kenney/`: Kenney Input Prompts, CC0;
   * `assets/controllers/candidates/commons-evan-amos/`: previews of Evan-Amos's public-domain photographs (Wikimedia Commons, `{{{{PD-self}}}}`);
   * `assets/controllers/candidates/generated/`: the six ready-to-use views made from those photographs by this guide's tools, with anchors and fit reports.

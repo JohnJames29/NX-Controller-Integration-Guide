@@ -88,7 +88,7 @@ tools/               prompt_fit.py, diagram_fit.py, check_controls.py, make_asse
                      clean_alpha.py, validate_controller_assets.py, dxt5.py,
                      image_similarity.py, highlight_strip.py
 assets/kenney/       Kenney Input Prompts: Nintendo Switch set (CC0)
-assets/templates/    original controller diagram, loading-screen and prompt-selection templates (SVG + PNG)
+assets/templates/    the original prompt-selection screen template (SVG + PNG)
 assets/previews/     figures used by the docs
 assets/controllers/  controller illustrations: README; candidates/commons-evan-amos/ + generated/ (public domain photos
                      and views, Public Candidate); street12/ (RESTRICTED) and candidates/gemini-* (unapproved, incl.
@@ -113,9 +113,8 @@ Kenney assets are **CC0**. Nintendo Switch is a trademark of
 Nintendo. This project is not affiliated with or endorsed by Nintendo. See [CREDITS.md](CREDITS.md) and
 [docs/licensing.md](docs/licensing.md).
 
-**Controller pictures.** Two kinds are redistributable today:
+**Controller pictures.** Two kinds are redistributable today. Pick the one whose angle matches the original game's controller picture:
 
-* the original vector diagram and templates in `assets/templates/` (CC BY 4.0, logo-free);
 * the angled Pro Controller view on the Basic Offence card, `assets/controllers/pro-controller-angled/` (generated with Gemini from Evan-Amos's public-domain photographs only, Nintendo logo and wordmark painted out; approved 2026-12-25, CC0 for the maintainer's rights);
 * Evan-Amos's public-domain photographs and the views made from them, in `assets/controllers/candidates/commons-evan-amos/` and `generated/` (photographer's copyright waived). They show Nintendo's logo and wordmark, which the public-domain dedication does not license; see [`docs/licensing.md`](docs/licensing.md).
 

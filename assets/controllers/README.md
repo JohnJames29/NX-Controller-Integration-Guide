@@ -11,27 +11,26 @@ This folder holds six kinds of controller illustration:
 | `candidates/gemini-generated/`, `gemini-cleaned/`, `gemini-textures/`, `gemini-templates/` | The maintainer's first Gemini set (View1–View4) and everything made from it ("Gemini-generated controller images, first set" below) | **Restricted pending a rights review:** View3 and View4 closely reproduce Nintendo's product photographs. Kept out of git. |
 | `candidates/gemini-public-domain-reference/`, `gemini-pd-cleaned/`, `gemini-pd-textures/`, `gemini-pd-templates/` | **PREFERRED realistic candidates:** the maintainer's second Gemini set, generated from Evan-Amos's public-domain photos only (shoulder-facing View1, front View2), with cleaned masters, the six Street12-NX textures (PNG, DDS, DXT5), templates and examples ("Gemini images from public-domain references only" below) | **Pending the maintainer's final rights approval.** Kept out of git. |
 | `pro-controller-angled/` | **Approved 2026-12-25:** the angled Gemini view made from Evan-Amos's public-domain photos (View1 of the preferred set, halved), with its control anchors. Used by the README's Basic Offence card | **Public Candidate.** CC0 for whatever rights the maintainer holds; Nintendo logo and wordmark painted out, design not licensed (see below) |
-| `../templates/` | Original vector controller diagrams made for this guide | Free to redistribute (see `../../CREDITS.md`) |
 
 **Maintainer decision (2026-12-14):**
 
 * Keep the Street12-NX images, their original high-quality versions and the cutouts **privately**.
 * Do not modify Street12-NX or replace its images yet.
-* Keep the original diagram in `../templates/` as the publicly redistributable alternative.
+* Keep the original diagram in `../templates/` as the publicly redistributable alternative (superseded 2026-12-26: the diagram was removed, see below).
 * Review the photographs' redistribution rights later.
 * Do not use any candidate in place of the existing images without the maintainer's approval.
 
-Public ports should use the original templates in `../templates/` or Kenney's CC0 `controller_switch_pro` icon (`../kenney/`). Use the Street12-NX photographs only in private builds. Use them publicly only if you obtain permission, as described below.
+Public ports should use the angled Pro Controller (`pro-controller-angled/`), an Evan-Amos view (`candidates/generated/`), whichever matches the original's angle, or Kenney's CC0 `controller_switch_pro` icon (`../kenney/`). Use the Street12-NX photographs only in private builds. Use them publicly only if you obtain permission, as described below.
 
 **Maintainer decision (2026-12-25):** the angled view of the preferred Gemini set (`View1`, generated from
 Evan-Amos's public-domain photographs only) is cleared for the guide and the Public Candidate, as
 `pro-controller-angled/pro_controller_angled.png` (2336×1752 master halved to 1168×876, with the Nintendo Switch logo
-and wordmark painted out so the picture carries no Nintendo mark). It replaces the vector
+and wordmark painted out so the picture carries no Nintendo mark). It replaced the vector
 drawing on the README's Basic Offence card, which now calls out every gameplay button (Home and Capture are system
 buttons). The front view (`View2`) is **not** cleared: it stays private, flagged for its similarity to Nintendo's front
 photo. The rest of the Gemini sets stay git-ignored. Rebuild with
 `python examples/controller-diagram/make_photo_loading_card.py` (`--publish` re-derives the picture from the private
-master). The logo-free vector card stays in `../templates/loading_screen_template.*`.
+master). The vector controller diagram and vector card were removed on 2026-12-26: they looked poor next to the photos.
 
 ---
 
@@ -54,7 +53,7 @@ Neither file carries author, copyright or licence metadata (no EXIF/XMP, only a 
 * The photographs are almost certainly Nintendo marketing or product photography. They are not covered by any licence found in the Street12-NX repositories (`LICENSE` GPL-3.0, `THIRD_PARTY_NOTICES.md`), and they are not listed there.
 * The Nintendo Switch logo and wordmark that appear in both images are registered trademarks.
 * The derived DDS textures have **already shipped** in the Street12-NX release packages and installer bundles (see the table below). That does not grant any right to republish them. It also means existing public releases carry the same exposure. Consider replacing them with an original diagram in a future release (see `references/implementation-review.md`).
-* To use them publicly, you need written permission from the rights holder. Otherwise, redraw the diagram from scratch. `../templates/controller_diagram_switch.svg` is a logo-free original made for that purpose.
+* To use them publicly, you need written permission from the rights holder. Otherwise, use the guide's own pictures: the logo-free angled Pro Controller (`pro-controller-angled/`) or the public-domain Evan-Amos views (`candidates/generated/`).
 
 ### Inventory
 
@@ -118,7 +117,7 @@ These two show the earlier hand-drawn diagram, which has been superseded.
 ### Rules for using these files
 
 1. Keep `assets/controllers/street12/` out of every public commit, archive and release. The root `.gitignore` excludes it. Do not force-add it.
-2. Do not upscale the photographs beyond their native resolution for larger textures. Above roughly 2× the visible size, use a vector diagram instead.
+2. Do not upscale the photographs beyond their native resolution for larger textures. Above roughly 2× the visible size, start from a higher-resolution source (the Photo-Masters pack).
 3. Do not stretch either photograph non-uniformly. Fit it with one uniform scale and offset (`tools/diagram_fit.py`), and add leader lines where a callout cannot reach its button.
 
 ---
@@ -317,8 +316,8 @@ Street12-NX textures stay.
 
 **Status: superseded as the preferred set by the public-domain-reference images below. Kept as a restricted
 alternative, pending a rights review.** They are private and git-ignored. Nothing in Street12-NX or any other port has
-been changed. The Evan-Amos candidates above and the original vector diagram in
-`../templates/` remain the alternatives.
+been changed. The Evan-Amos candidates above and the angled Pro Controller
+(`pro-controller-angled/`) remain the alternatives.
 
 ### Provenance
 

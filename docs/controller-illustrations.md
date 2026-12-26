@@ -6,13 +6,16 @@ Status: draft.
 
 | Source | Redistributable | Use for |
 |---|---|---|
-| `assets/templates/controller_diagram_switch.svg/.png` (original, logo-free, Switch layout, 2:1, anchors JSON) | Yes (CC BY 4.0) | Public ports, loading cards, controls pages |
+| `assets/controllers/pro-controller-angled/pro_controller_angled.png` (angled, shoulder-facing; Nintendo logo painted out; anchors JSON) | Yes (CC0 for the maintainer's rights) | Public ports whose original picture is tilted: loading cards, controls pages |
 | `assets/kenney/nintendo-switch/*/controller_switch_pro` (CC0 silhouette) | Yes | Small icons: Select Side, player slots |
+
+**Match the original's angle.** Pick the picture whose view matches the controller picture the original game shows:
+the angled Pro Controller for a tilted, shoulder-facing original, an Evan-Amos front view for a front-facing one.
 | Your own redraw in the game's art style | Yes, if it is yours | Best visual match |
 | `assets/controllers/street12/` (Nintendo product photos used by Street12-NX) | **No** | Private builds only. See `assets/controllers/README.md`. |
-| `assets/controllers/candidates/gemini-pd-*` (**PREFERRED realistic candidates**: Gemini, generated from Evan-Amos's public-domain photos only; shoulder-facing View1, front View2) | **Pending final rights approval** (provenance and similarity in the README) | All six Street12-NX textures are ready as PNG, DDS and DXT5 (§1c) |
+| `assets/controllers/candidates/gemini-pd-*` (Gemini, generated from Evan-Amos's public-domain photos only; shoulder-facing View1, front View2) | View1: **approved** (2026-12-25), published logo-free as `pro-controller-angled/`. View2 and the rest: **private**, View2 flagged for similarity (README) | All six Street12-NX textures are ready as PNG, DDS and DXT5 (§1c) |
 | `assets/controllers/candidates/gemini-generated/` and other first-set `gemini-*` folders | **No (restricted).** View3 and View4 closely reproduce the Nintendo photos above. | Alternative only (§1b) |
-| `assets/controllers/candidates/commons-evan-amos/`, `…/generated/` (public-domain photos and views made from them) | Photo: yes (public domain), in the Public Candidate package. Logo: a trademark question | Alternatives (§1a) |
+| `assets/controllers/candidates/commons-evan-amos/`, `…/generated/` (public-domain photos and views made from them) | Photo: yes (public domain), in the Public Candidate package. Logo: a trademark question | Public ports whose original picture is front-facing (MVP Baseball 2005 NX used these) (§1a) |
 
 Never use Nintendo logos, product photography or box art in a public port without permission.
 
@@ -92,7 +95,7 @@ box distorts it, and it still does not put every button under its arrow.
    * A where B was (right), B where A was (bottom), Y where X was (left);
    * ZL on LT, L on LB, and so on;
    * − and + on Back and Start, at low weight, because they sit higher on the Switch.
-3. List the same controls' centres in your new picture (for the template, `controller_diagram_switch.anchors.json`).
+3. List the same controls' centres in your new picture (for the angled photo, `assets/controllers/pro-controller-angled/anchors.json`).
 4. Fit **one uniform scale and one offset** by weighted least squares, keeping the picture inside the canvas:
    ```sh
    python tools/diagram_fit.py spec.json --render replace/<hash>.png --report fit.md

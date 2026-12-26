@@ -5,15 +5,11 @@
   python tools/make_assets.py            # writes assets/templates/* and assets/previews/*
 
 Outputs
-  assets/templates/controller_diagram_switch.svg / .png  a logo-free Switch-layout controller diagram (2:1, 2048x1024)
-  assets/templates/controller_diagram_switch.anchors.json  every control's centre, for tools/diagram_fit.py
-  assets/templates/loading_screen_template.svg / .png   a 1280x720 controls card layout with callouts
   assets/templates/prompt_selection_template.svg / .png a 1280x720 first-launch prompt-style screen
   assets/previews/*.png                                  figures used by the docs (except loading_screen_example.png,
                                                          from examples/controller-diagram/make_photo_loading_card.py)
 Every drawing is generated from the geometry below; the SVG and PNG come from the same numbers.
 """
-import json
 import os
 import sys
 
@@ -28,7 +24,7 @@ TEMPL = os.path.join(ROOT, 'assets', 'templates')
 PREV = os.path.join(ROOT, 'assets', 'previews')
 SS = 3  # supersampling for PNG renders
 
-BODY, RIM, DARK, MID, LETTER, ACCENT = '#2c2e33', '#70747d', '#17181b', '#43464d', '#f2f2f2', '#e6b422'
+RIM, DARK, LETTER, ACCENT = '#70747d', '#17181b', '#f2f2f2', '#e6b422'
 
 
 def font(px, bold=True):
@@ -41,97 +37,6 @@ def font(px, bold=True):
     return ImageFont.load_default()
 
 
-# ---- the controller: geometry on a 1024x512 design grid ---------------------------------------------------------------
-# Switch layout by position: left stick high, D-pad low-left, right stick low-right, X top / A right / B bottom / Y left.
-CTRL = {
-    'ZL': (285, 78), 'ZR': (739, 78), 'L': (280, 132), 'R': (744, 132),
-    'LStick': (300, 238), 'RStick': (622, 338), 'DPad': (402, 338),
-    'X': (740, 186), 'A': (792, 238), 'B': (740, 290), 'Y': (688, 238),
-    'Minus': (432, 196), 'Plus': (592, 196), 'Capture': (458, 254), 'Home': (566, 254),
-}
-
-
-def controller_shapes():
-    """A list of primitives: (kind, params, fill, outline). Kinds: rrect (x0,y0,x1,y1,r), ellipse (cx,cy,rx,ry),
-    text (x,y,size,string). Drawn in order."""
-    s = []
-    for side in (-1, 1):  # shoulders behind the body
-        cx = 512 + side * 227
-        s.append(('rrect', (cx - 85, 52, cx + 85, 112, 22), MID, RIM))
-        s.append(('text', (cx, 80, 26, 'ZL' if side < 0 else 'ZR'), LETTER, None))
-        s.append(('rrect', (cx - 105, 104, cx + 105, 162, 24), '#3a3d43', RIM))
-        s.append(('text', (cx, 133, 26, 'L' if side < 0 else 'R'), LETTER, None))
-    s.append(('ellipse', (262, 352, 118, 140), BODY, RIM))  # grips
-    s.append(('ellipse', (762, 352, 118, 140), BODY, RIM))
-    s.append(('rrect', (168, 148, 856, 352, 96), BODY, RIM))
-    s.append(('ellipse', (512, 330, 262, 76), BODY, None))
-    s.append(('ellipse', (262, 352, 116, 138), BODY, None))  # hide inner rims
-    s.append(('ellipse', (762, 352, 116, 138), BODY, None))
-    s.append(('rrect', (170, 150, 854, 350, 94), BODY, None))
-    for name, r in (('LStick', 54), ('RStick', 50)):
-        x, y = CTRL[name]
-        s.append(('ellipse', (x, y, r, r), DARK, None))
-        s.append(('ellipse', (x, y, r * 0.72, r * 0.72), MID, RIM))
-    x, y = CTRL['DPad']
-    s.append(('ellipse', (x, y, 52, 52), DARK, None))
-    s.append(('rrect', (x - 40, y - 13, x + 40, y + 13, 5), MID, None))
-    s.append(('rrect', (x - 13, y - 40, x + 13, y + 40, 5), MID, None))
-    for b in ('X', 'A', 'B', 'Y'):
-        x, y = CTRL[b]
-        s.append(('ellipse', (x, y, 27, 27), DARK, RIM))
-        s.append(('text', (x, y, 28, b), LETTER, None))
-    for b, t in (('Minus', '-'), ('Plus', '+')):
-        x, y = CTRL[b]
-        s.append(('ellipse', (x, y, 16, 16), DARK, RIM))
-        s.append(('text', (x, y - 1, 28, t), LETTER, None))
-    x, y = CTRL['Capture']
-    s.append(('rrect', (x - 13, y - 13, x + 13, y + 13, 4), DARK, RIM))
-    x, y = CTRL['Home']
-    s.append(('ellipse', (x, y, 16, 16), DARK, RIM))
-    s.append(('ellipse', (x, y, 6, 6), RIM, None))
-    return s
-
-
-def draw_shapes(d, shapes, k=1.0, ox=0.0, oy=0.0):
-    def P(v):
-        return v * k
-    for kind, p, fill, outline in shapes:
-        w = max(1, round(2 * k))
-        if kind == 'rrect':
-            x0, y0, x1, y1, r = p
-            d.rounded_rectangle([ox + P(x0), oy + P(y0), ox + P(x1), oy + P(y1)], radius=P(r), fill=fill,
-                                outline=outline, width=w if outline else 0)
-        elif kind == 'ellipse':
-            cx, cy, rx, ry = p
-            d.ellipse([ox + P(cx - rx), oy + P(cy - ry), ox + P(cx + rx), oy + P(cy + ry)], fill=fill,
-                      outline=outline, width=w if outline else 0)
-        elif kind == 'text':
-            x, y, size, t = p
-            f = font(P(size))
-            l, t0, r, b = d.textbbox((0, 0), t, font=f)
-            d.text((ox + P(x) - (l + r) / 2, oy + P(y) - (t0 + b) / 2), t, font=f, fill=fill)
-
-
-def svg_shapes(shapes, k=1.0, ox=0.0, oy=0.0):
-    out = []
-    for kind, p, fill, outline in shapes:
-        stroke = f' stroke="{outline}" stroke-width="{2 * k:.1f}"' if outline else ''
-        if kind == 'rrect':
-            x0, y0, x1, y1, r = p
-            out.append(f'<rect x="{ox + x0 * k:.1f}" y="{oy + y0 * k:.1f}" width="{(x1 - x0) * k:.1f}" '
-                       f'height="{(y1 - y0) * k:.1f}" rx="{r * k:.1f}" fill="{fill}"{stroke}/>')
-        elif kind == 'ellipse':
-            cx, cy, rx, ry = p
-            out.append(f'<ellipse cx="{ox + cx * k:.1f}" cy="{oy + cy * k:.1f}" rx="{rx * k:.1f}" ry="{ry * k:.1f}" '
-                       f'fill="{fill}"{stroke}/>')
-        elif kind == 'text':
-            x, y, size, t = p
-            out.append(f'<text x="{ox + x * k:.1f}" y="{oy + y * k:.1f}" font-size="{size * k:.1f}" fill="{fill}" '
-                       f'text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" '
-                       f'font-weight="bold">{t}</text>')
-    return '\n  '.join(out)
-
-
 def render(w, h, painter, bg=(0, 0, 0, 0)):
     im = Image.new('RGBA', (w * SS, h * SS), bg)
     painter(ImageDraw.Draw(im), SS)
@@ -139,36 +44,20 @@ def render(w, h, painter, bg=(0, 0, 0, 0)):
 
 
 def save_svg(path, w, h, body):
-    with open(path, 'w', encoding='utf-8') as f:
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n  {body}\n</svg>\n')
 
 
 # ---- templates --------------------------------------------------------------------------------------------------------
 
-def controller_template():
-    shapes = controller_shapes()
-    save_svg(os.path.join(TEMPL, 'controller_diagram_switch.svg'), 1024, 512, svg_shapes(shapes))
-    im = render(2048, 1024, lambda d, s: draw_shapes(d, shapes, 2 * s))
-    im.save(os.path.join(TEMPL, 'controller_diagram_switch.png'))
-    with open(os.path.join(TEMPL, 'controller_diagram_switch.anchors.json'), 'w', encoding='utf-8') as f:
-        json.dump({'_comment': 'Control centres in the 1024x512 design grid (multiply by 2 for the 2048x1024 PNG). '
-                   'Use as image_points in tools/diagram_fit.py.', 'grid': [1024, 512],
-                   'controls': {k: list(v) for k, v in CTRL.items()}}, f, indent=2)
-    return shapes
-
-
-CALLOUTS = [  # (label, control, side, row y on the 1280x720 card); labels are placeholders. Rows are chosen so every
-    # leader reaches its control without crossing another one (make_assets.py warns otherwise).
+CALLOUTS = [  # (label, control, side, row y): placeholder Basic Offence rows, reused by the example card scripts in
+    # examples/controller-diagram/ (each picks its own rows for its picture).
     ('Street Ball Control', 'ZL', 'left', 176), ('Move Player', 'LStick', 'left', 372), ('Tactics', 'DPad', 'left', 520),
-    # Y sits behind A and B seen from the right: its leader enters through the A-B gap (row 416), B's from below-right.
     ('Sprint', 'ZR', 'right', 176), ('Through Pass', 'X', 'right', 300), ('Shoot', 'A', 'right', 360),
     ('Lob Pass', 'Y', 'right', 416), ('Pass', 'B', 'right', 505),
 ]
 GLYPH = {'ZL': 'switch_button_zl', 'ZR': 'switch_button_zr', 'X': 'switch_button_x', 'A': 'switch_button_a',
          'B': 'switch_button_b', 'Y': 'switch_button_y', 'LStick': 'switch_stick_l', 'DPad': 'switch_dpad_left'}
-RIM_R = {'ZL': 30, 'ZR': 30, 'LStick': 54, 'DPad': 52, 'X': 27, 'A': 27, 'B': 27, 'Y': 27}
-
-
 def kenney(name, size, tint=None):
     im = Image.open(os.path.join(KENNEY, name + '.png')).convert('RGBA')
     return fit(im, (size, size), (0, 0, size, size), 'box', tint)
@@ -181,84 +70,11 @@ def _segment_hits(a, b, centre, r):
     return ((ax + t * dx - cx) ** 2 + (ay + t * dy - cy) ** 2) ** 0.5 < r
 
 
-def loading_layout():
-    """Rows in CALLOUTS order per side; a leader that would cross another control is routed as an elbow (along its
-    row, then straight to the control). Every leader stops at its control's rim. Returns (k, ox, oy, items),
-    items = (label, ctrl, side, marker_x, row_y, points) with points the polyline after the marker."""
-    k, ox, oy = 0.72, 640 - 512 * 0.72, 190
-    centre = {c: (ox + CTRL[c][0] * k, oy + CTRL[c][1] * k) for c in RIM_R}
-    items = []
-    for side in ('left', 'right'):
-        for label, ctrl, _, y in [c for c in CALLOUTS if c[2] == side]:
-            mx = 370 if side == 'left' else 910
-            cx, cy = centre[ctrl]
-            others = [(centre[o], RIM_R[o] * k + 1) for o in RIM_R if o != ctrl]
-            pts = [(cx, cy)]
-            if any(_segment_hits((mx, y), (cx, cy), c, r) for c, r in others):
-                pts = [(cx, y), (cx, cy)]  # along the row, then vertical
-                if any(_segment_hits((mx, y), (cx, y), c, r) or _segment_hits((cx, y), (cx, cy), c, r)
-                       for c, r in others):
-                    print(f'warning: the leader for {label} ({ctrl}) crosses another control: reorder CALLOUTS')
-            px, py = pts[-2] if len(pts) > 1 else (mx, y)
-            dx, dy = cx - px, cy - py
-            dist = (dx * dx + dy * dy) ** 0.5 or 1
-            stop = RIM_R[ctrl] * k + 4
-            pts[-1] = (cx - dx / dist * stop, cy - dy / dist * stop)
-            items.append((label, ctrl, side, mx, y, pts))
-    return k, ox, oy, items
-
-
 def label_slots(side, mx, text_w):
     """(glyph_x, text_x): the glyph next to the marker, the text beyond it; the left side mirrored."""
     if side == 'right':
         return mx + 22, mx + 22 + 48
     return mx - 22 - 40, mx - 22 - 48 - text_w
-
-
-def loading_template(shapes):
-    W, H = 1280, 720
-    k, ox, oy, items = loading_layout()
-
-    def paint(d, s):
-        d.rectangle([0, 0, W * s, H * s], fill=(38, 41, 46, 255))
-        d.rectangle([0, 0, W * s, 100 * s], fill=(24, 26, 29, 255))
-        d.text((64 * s, 30 * s), 'CONTROLS  -  BASIC OFFENCE', font=font(40 * s), fill=LETTER)
-        d.rectangle([64 * s, 36 * s, (W - 64) * s, (H - 36) * s], outline=(90, 90, 90, 255), width=s)  # 5 % safe area
-        draw_shapes(d, shapes, k * s, ox * s, oy * s)
-        ft = font(26 * s)
-        for label, ctrl, side, mx, y, pts in items:
-            d.line([(mx * s, y * s)] + [(px * s, py * s) for px, py in pts], fill=ACCENT, width=3 * s, joint='curve')
-            d.rectangle([(mx - 6) * s, (y - 6) * s, (mx + 6) * s, (y + 6) * s], fill=ACCENT)
-            tw = d.textbbox((0, 0), label, font=ft)[2] / s
-            _, tx = label_slots(side, mx, tw)
-            d.text((tx * s, y * s), label, font=ft, fill=LETTER, anchor='lm')
-        d.text((64 * s, (H - 70) * s), 'Template: labels and glyphs are placeholders. Every line must name the button '
-               'that performs the action (tools/check_controls.py).', font=font(18 * s, False), fill=(170, 170, 170, 255))
-
-    im = render(W, H, paint)
-    ft = font(24)
-    for label, ctrl, side, mx, y, pts in items:
-        tw = ImageDraw.Draw(im).textbbox((0, 0), label, font=ft)[2]
-        gx, _ = label_slots(side, mx, tw)
-        im.alpha_composite(kenney(GLYPH[ctrl], 40), (int(gx), int(y - 20)))
-    im.save(os.path.join(TEMPL, 'loading_screen_template.png'))
-    svg = ['<rect width="1280" height="720" fill="#26292e"/>', '<rect width="1280" height="100" fill="#181a1d"/>',
-           f'<text x="64" y="66" font-size="40" fill="{LETTER}" font-family="Arial" font-weight="bold">CONTROLS  -  '
-           'BASIC OFFENCE</text>',
-           '<rect x="64" y="36" width="1152" height="648" fill="none" stroke="#5a5a5a" stroke-dasharray="6 6"/>',
-           svg_shapes(shapes, k, ox, oy)]
-    for label, ctrl, side, mx, y, pts in items:
-        poly = ' '.join(f'{px:.1f},{py:.1f}' for px, py in [(mx, y)] + pts)
-        svg.append(f'<polyline points="{poly}" fill="none" stroke="{ACCENT}" stroke-width="3"/>')
-        svg.append(f'<rect x="{mx - 6}" y="{y - 6:.1f}" width="12" height="12" fill="{ACCENT}"/>')
-        gx = mx + 22 if side == 'right' else mx - 62
-        tx, anchor = (mx + 70, 'start') if side == 'right' else (mx - 70, 'end')
-        svg.append(f'<image href="../kenney/nintendo-switch/Vector/{GLYPH[ctrl]}.svg" x="{gx}" y="{y - 20:.1f}" '
-                   'width="40" height="40"/>')
-        svg.append(f'<text x="{tx}" y="{y + 9:.1f}" font-size="26" fill="{LETTER}" font-family="Arial" '
-                   f'font-weight="bold" text-anchor="{anchor}">{label}</text>')
-    save_svg(os.path.join(TEMPL, 'loading_screen_template.svg'), W, H, '\n  '.join(svg))
-    return im
 
 
 def original_style_glyph(letter, size=32, box=(3, 2, 27, 26)):
@@ -426,8 +242,7 @@ def preview_positional():
 def main():
     os.makedirs(TEMPL, exist_ok=True)
     os.makedirs(PREV, exist_ok=True)
-    shapes = controller_template()
-    loading_template(shapes)  # assets/previews/loading_screen_example.png is the photographic card instead
+    # assets/previews/loading_screen_example.png is the photographic card
     # (examples/controller-diagram/make_photo_loading_card.py)
     prompt_selection_template().convert('RGB').save(os.path.join(PREV, 'prompt_selection_example.png'))
     preview_sizing()

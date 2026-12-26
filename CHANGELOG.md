@@ -24,6 +24,17 @@ maintainer tested Street12-NX's right-stick fix on a Switch OLED (H for Street12
 * `tools/make_assets.py` no longer writes `assets/previews/loading_screen_example.png`; the vector card stays in
   `assets/templates/loading_screen_template.*`.
 
+### Vector controller diagram removed (2026-12-26)
+
+* Removed `assets/templates/controller_diagram_switch.*` and `loading_screen_template.*` (maintainer decision: the
+  vector drawing looked poor next to the photos). `tools/make_assets.py` no longer generates them; it now writes SVGs
+  with LF line endings.
+* Public controller pictures are now the angled Pro Controller (`assets/controllers/pro-controller-angled/`) and the
+  Evan-Amos front views (`assets/controllers/candidates/generated/`). Pick the one whose angle matches the original
+  game's controller picture. New controls cards start from `examples/controller-diagram/make_photo_loading_card.py`.
+* `examples/controller-diagram/fit_spec.example.json` now fits the angled photo (two callouts flagged for leaders).
+* Supersedes the 2026-12-23 decision to keep the vector diagram as the logo-free fallback.
+
 ## 0.2.1-draft (2026-12-23): audit fixes
 Fixes from a line-by-line audit of 0.2.0-draft (2026-12-22), packaged as 0.2.1-draft by the maintainer's decision so
 the fixed build is not confused with the frozen 0.2.0-draft zips, which stay in `dist/` for rollback. Still **not

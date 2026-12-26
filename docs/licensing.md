@@ -45,7 +45,7 @@ assessment are in `assets/controllers/README.md`. Before any public release:
 
 1. Run `git check-ignore assets/controllers/street12/pro_controller_approved.jpg`. It must print the path.
 2. Search the history: `git log --all -- assets/controllers/street12` must be empty.
-3. Use `assets/templates/controller_diagram_switch.*` or Kenney's CC0 icon in public ports.
+3. Use the angled Pro Controller (`assets/controllers/pro-controller-angled/`), an Evan-Amos view or Kenney's CC0 icon in public ports.
 
 `assets/controllers/candidates/` holds candidate replacements. Each has its own status:
 
